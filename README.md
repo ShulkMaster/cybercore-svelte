@@ -29,7 +29,7 @@ Use **Storybook** for rapid iteration on your UI components:
 pnpm storybook
 ```
 
-Open http://localhost:6006 — every component story lives in `src/stories/`. Stories can import directly from `$lib`.
+Open http://localhost:6006 — component stories are colocated inside each component folder (e.g. `Button/Button.stories.svelte`) next to the source, types, and tests. Stories import the sibling component directly.
 
 ### Library Development
 
@@ -59,16 +59,22 @@ This produces the distributable package in `dist/` (entry: `src/lib/index.ts`).
 ```
 src/lib/
 ├── components/
-│   └── buttons/           # Button family components (Button, IconButton, LinkButton)
-│       ├── Button.svelte
-│       ├── IconButton.svelte
-│       ├── LinkButton.svelte
-│       └── index.ts
+│   └── buttons/                  # Button family (internal shared logic in button-core.ts — never public)
+│       ├── Button/
+│       │   ├── Button.svelte
+│       │   ├── Button.ts
+│       │   ├── Button.svelte.test.ts   # Vitest browser + vitest-browser-svelte (globals enabled)
+│       │   └── Button.stories.svelte
+│       ├── IconButton/
+│       ├── LinkButton/
+│       ├── index.ts                  # Public barrel (components + Props types only)
+│       └── button-core.ts            # Private: defaults merging, variantClassMap, computeButtonClasses etc.
 ├── utils/
 │   └── cn.ts              # Simple class merging helper (clsx)
 └── index.ts               # Public exports
 
-src/stories/               # Storybook stories (use these for previews)
+# Component folders contain colocated: *.svelte + *.ts + *.svelte.test.ts (or .test.svelte) + *.stories.svelte
+# (central src/stories/ only holds shared docs like Configure.mdx + assets)
 ```
 
 ### Adding a New Component
@@ -76,8 +82,9 @@ src/stories/               # Storybook stories (use these for previews)
 1. Create `src/lib/components/buttons/MyNewButton.svelte` (or appropriate group folder)
 2. Export it from the group `index.ts`
 3. Re-export from `src/lib/components/index.ts`
-4. Add a `.stories.svelte` file in `src/stories/`
-5. Document usage and variants in Storybook
+4. Add a colocated `.stories.svelte` inside the component folder (e.g. `MyButton/MyButton.stories.svelte`)
+5. (When adding tests) Add colocated `MyButton.svelte.test.ts` using vitest-browser-svelte + globals
+6. Document usage and variants in Storybook
 
 All button components follow the same API:
 
