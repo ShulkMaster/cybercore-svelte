@@ -90,18 +90,25 @@ All button components follow the same API:
 
 ```svelte
 <script>
-	import { Button, IconButton, LinkButton } from 'cyber-svelte';
-	import 'cybercore-css/dist/cybercore.css'; // or rely on automatic import from components
+	import { Button, IconButton, LinkButton, CyberTheme } from 'cyber-svelte';
 </script>
 
-<Button variant="danger" size="large" dashed onclick={deleteNode}>TERMINATE</Button>
+<!-- Render CyberTheme once near the root of your app (recommended) -->
+<CyberTheme>
+	<Button variant="danger" size="large" dashed onclick={deleteNode}>TERMINATE</Button>
 
-<IconButton variant="success" aria-label="Confirm">✓</IconButton>
+	<IconButton variant="success" aria-label="Confirm">✓</IconButton>
 
-<LinkButton href="/logs" variant="primary" outline>ACCESS LOGS</LinkButton>
+	<LinkButton href="/logs" variant="primary" outline>ACCESS LOGS</LinkButton>
+</CyberTheme>
 ```
 
-> **Note**: Components automatically pull in cybercore-css styles. The full cyberpunk aesthetic (glows, animations, cut corners) comes from cybercore-css CSS variables and `.cyber-btn` classes. Customize via the design tokens documented in cybercore-css.
+**Styling note**: You must include the `cybercore-css` stylesheet once in your application. The easiest ways are:
+
+1. Render `<CyberTheme>` once at the root (it imports the styles for you).
+2. Or manually import it: `import 'cybercore-css/dist/cybercore.css';`
+
+The full cyberpunk aesthetic comes from cybercore-css CSS variables and `.cyber-btn` classes. You can customize the theme globally using the `vars` prop on `CyberTheme`.
 
 ## Publishing
 

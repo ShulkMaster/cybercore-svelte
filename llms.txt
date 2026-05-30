@@ -8,7 +8,21 @@ Svelte 5 component library providing cyberpunk-styled UI primitives built on top
 pnpm add cyber-svelte cybercore-css
 ```
 
-Import styles once in your app (or components pull them automatically):
+Import styles **once** in your app root. Recommended approach:
+
+```svelte
+<script>
+  import { CyberTheme } from 'cyber-svelte';
+</script>
+
+<CyberTheme>
+  <!-- your app -->
+</CyberTheme>
+```
+
+`CyberTheme` also lets you customize the visual theme (CSS vars) and default props for components.
+
+Alternatively you can import the stylesheet directly:
 
 ```ts
 import 'cybercore-css/dist/cybercore.css';
