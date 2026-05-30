@@ -1,15 +1,19 @@
 # cyber-svelte
 
-A modern Svelte 5 UI component library with first-class Storybook support for component development and documentation.
+Svelte 5 cyberpunk UI component library built on [cybercore-css](https://github.com/sebyx07/cybercore-css).
+
+A collection of futuristic, neon-styled primitives (buttons, etc.) with the signature cybercore aesthetic: glowing borders, asymmetric cut corners, slide-fill hovers, and dark-first design tokens.
 
 ## Features
 
 - **Svelte 5** (Runes, snippets, full TypeScript)
-- Clean SCSS styling with support for variants, sizes, and theming
+- **cybercore-css** foundation — pure CSS cyberpunk design system (neon, glitch-ready, accessible)
+- Components: `Button`, `IconButton`, `LinkButton` with semantic variants + outline/dashed support
 - **Storybook 10** with Svelte CSF for interactive component previews (`pnpm storybook`)
 - Component + interaction testing via Vitest + Playwright
 - Built with `@sveltejs/package` for clean library distribution
 - ESLint + Prettier configured
+- Context7 AI docs ready (`llms.txt`)
 
 ## Getting Started
 
@@ -54,36 +58,50 @@ This produces the distributable package in `dist/` (entry: `src/lib/index.ts`).
 
 ```
 src/lib/
-├── components/          # Your UI components go here
-│   └── button/
+├── components/
+│   └── buttons/           # Button family components (Button, IconButton, LinkButton)
 │       ├── Button.svelte
+│       ├── IconButton.svelte
+│       ├── LinkButton.svelte
 │       └── index.ts
 ├── utils/
-│   └── cn.ts            # Simple class merging helper (clsx)
-└── index.ts             # Public exports
+│   └── cn.ts              # Simple class merging helper (clsx)
+└── index.ts               # Public exports
 
-src/stories/             # Storybook stories (use these for previews)
+src/stories/               # Storybook stories (use these for previews)
 ```
 
 ### Adding a New Component
 
-1. Create `src/lib/components/my-component/MyComponent.svelte`
-2. Export it from `src/lib/components/my-component/index.ts`
+1. Create `src/lib/components/buttons/MyNewButton.svelte` (or appropriate group folder)
+2. Export it from the group `index.ts`
 3. Re-export from `src/lib/components/index.ts`
-4. Add a `.stories.svelte` file in `src/stories/` (or co-located)
+4. Add a `.stories.svelte` file in `src/stories/`
 5. Document usage and variants in Storybook
+
+All button components follow the same API:
+
+- `variant`: primary | danger | success | warning | secondary
+- `size`: small | default | large
+- `outline`, `dashed`, `disabled` props
+- LinkButton derives visited colors from the `variant` via `data-variant` attribute selectors
 
 ## Usage in Consumer Apps
 
 ```svelte
 <script>
-	import { Button } from 'cyber-svelte';
+	import { Button, IconButton, LinkButton } from 'cyber-svelte';
+	import 'cybercore-css/dist/cybercore.css'; // or rely on automatic import from components
 </script>
 
-<Button variant="outline" size="lg" onclick={() => alert('Clicked!')}>Click me</Button>
+<Button variant="danger" size="large" dashed onclick={deleteNode}>TERMINATE</Button>
+
+<IconButton variant="success" aria-label="Confirm">✓</IconButton>
+
+<LinkButton href="/logs" variant="primary" outline>ACCESS LOGS</LinkButton>
 ```
 
-> **Note**: Components are styled with SCSS. Each component includes its own encapsulated styles. You can easily override styles or import the component's SCSS for deeper customization.
+> **Note**: Components automatically pull in cybercore-css styles. The full cyberpunk aesthetic (glows, animations, cut corners) comes from cybercore-css CSS variables and `.cyber-btn` classes. Customize via the design tokens documented in cybercore-css.
 
 ## Publishing
 

@@ -2,7 +2,7 @@
 	"name": "cyber-svelte",
 	"version": "0.0.1",
 	"packageManager": "pnpm@10.33.4",
-	"description": "Modern Svelte 5 UI component library with Storybook previews",
+	"description": "Svelte 5 cyberpunk UI component library built on cybercore-css",
 	"keywords": [
 		"svelte",
 		"ui",
@@ -10,7 +10,12 @@
 		"storybook",
 		"scss",
 		"svelte5",
-		"design-system"
+		"design-system",
+		"cyberpunk",
+		"cybercore",
+		"cybercore-css",
+		"neon",
+		"futuristic"
 	],
 	"repository": {
 		"type": "git",
@@ -77,10 +82,10 @@
 		"prettier": "^3.8.1",
 		"prettier-plugin-svelte": "^3.5.1",
 		"publint": "^0.3.18",
+		"sass": "^1.86.0",
 		"storybook": "^10.4.1",
 		"svelte": "^5.55.2",
 		"svelte-check": "^4.4.6",
-		"sass": "^1.86.0",
 		"typescript": "^6.0.2",
 		"typescript-eslint": "^8.58.1",
 		"vite": "^8.0.7",
@@ -88,7 +93,7 @@
 		"vitest-browser-svelte": "^2.1.0"
 	},
 	"dependencies": {
-		"class-variance-authority": "^0.7.1",
-		"clsx": "^2.1.1"
+		"clsx": "^2.1.1",
+		"cybercore-css": "^0.3.0"
 	}
 }

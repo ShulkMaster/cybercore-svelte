@@ -1,0 +1,102 @@
+# cyber-svelte
+
+Svelte 5 component library providing cyberpunk-styled UI primitives built on top of the cybercore-css design system.
+
+## Installation
+
+```bash
+pnpm add cyber-svelte cybercore-css
+```
+
+Import styles once in your app (or components pull them automatically):
+
+```ts
+import 'cybercore-css/dist/cybercore.css';
+```
+
+## Buttons API
+
+All button components share a consistent prop interface:
+
+- `variant`: 'primary' | 'danger' | 'success' | 'warning' | 'secondary' (default: 'primary')
+  - primary: cyan neon (signature cybercore)
+  - danger: magenta
+  - success: green
+  - warning: yellow
+  - secondary: muted chrome gray
+
+- `size`: 'small' | 'default' | 'large'
+
+- `outline`: boolean — applies ghost/outline treatment (transparent background, visible border)
+- `dashed`: boolean — forces dashed border style (combines with outline or solid)
+- `disabled`: boolean (Button, IconButton). LinkButton uses `aria-disabled` + prevents navigation.
+
+## Components
+
+### Button
+Text-only action button.
+
+```svelte
+<script>
+  import { Button } from 'cyber-svelte';
+</script>
+
+<Button variant="danger" size="large" dashed onclick={handleDelete}>
+  DELETE NODE
+</Button>
+```
+
+### IconButton
+Square icon-only button. Children should be an icon (emoji, SVG, or icon component).
+
+```svelte
+<script>
+  import { IconButton } from 'cyber-svelte';
+</script>
+
+<IconButton variant="success" size="small" aria-label="Confirm">
+  ✓
+</IconButton>
+```
+
+### LinkButton
+`<a>` styled as a cyberpunk button. Visited link color is automatically derived from the `variant` via `data-variant` attribute + `:visited` selectors.
+
+```svelte
+<script>
+  import { LinkButton } from 'cyber-svelte';
+</script>
+
+<LinkButton href="/terminal" variant="primary" outline>
+  OPEN TERMINAL
+</LinkButton>
+```
+
+## Styling & Theming
+
+- Built directly on cybercore-css CSS custom properties and component classes (`.cyber-btn` family).
+- Full cyberpunk aesthetic: neon glows, asymmetric `border-radius: var(--radius-cyber)`, slide-fill hover animation, decorative corner cutouts.
+- Customize via CSS variables (see cybercore-css docs for full token list):
+  ```css
+  :root {
+    --cyber-cyan-500: #00ff9f;
+    --glow-cyan: ...;
+  }
+  ```
+- Fonts: Rajdhani / Orbitron (display), Exo 2 (body), JetBrains Mono. Falls back gracefully.
+
+## Storybook
+
+```bash
+pnpm storybook
+```
+
+## Context7
+
+This library is designed to work excellently with Context7 (https://context7.com). Add this repository via the Context7 dashboard for up-to-date component examples and prop references in your AI coding sessions.
+
+## Links
+
+- GitHub: (add your repo)
+- cybercore-css: https://github.com/sebyx07/cybercore-css
+- Storybook docs: run locally

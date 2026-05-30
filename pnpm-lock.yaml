@@ -8,12 +8,12 @@ importers:
 
   .:
     dependencies:
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
+      cybercore-css:
+        specifier: ^0.3.0
+        version: 0.3.0
     devDependencies:
       '@chromatic-com/storybook':
         specifier: ^5.2.1
@@ -1293,9 +1293,6 @@ packages:
       '@chromatic-com/vitest':
         optional: true
 
-  class-variance-authority@0.7.1:
-    resolution: {integrity: sha512-Ka+9Trutv7G8M6WT6SeiRWz792K5qEqIGEGzXKhAE6xOWAY6pPH8U+9IY3oCMv6kqTmLsv7Xh/2w2RigkePMsg==}
-
   clsx@2.1.1:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
     engines: {node: '>=6'}
@@ -1321,6 +1318,10 @@ packages:
 
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
+
+  cybercore-css@0.3.0:
+    resolution: {integrity: sha512-ZvNFKcTKB86ehnHBzzcTO7SnOT6P0BTFr/szGYdz4G6qhylkRoL58dvk7yfL2O+Y7I/1dmHeIDykrZnS6C8wcg==}
+    engines: {node: '>=20.0.0'}
 
   debug@4.4.3:
     resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
@@ -3313,10 +3314,6 @@ snapshots:
     dependencies:
       semver: 7.8.1
 
-  class-variance-authority@0.7.1:
-    dependencies:
-      clsx: 2.1.1
-
   clsx@2.1.1: {}
 
   convert-source-map@2.0.0: {}
@@ -3334,6 +3331,8 @@ snapshots:
   cssesc@3.0.0: {}
 
   csstype@3.2.3: {}
+
+  cybercore-css@0.3.0: {}
 
   debug@4.4.3:
     dependencies:

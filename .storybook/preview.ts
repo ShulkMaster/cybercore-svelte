@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/sveltekit';
+import 'cybercore-css/dist/cybercore.css';
 
 const preview: Preview = {
 	parameters: {

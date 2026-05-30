@@ -43,6 +43,10 @@ export default defineConfig(
 	{
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
-		rules: {}
+		rules: {
+			// Disable for library LinkButton components — href may be consumer-controlled
+			// and this lib supports non-SvelteKit usage where resolve() is not available.
+			'svelte/no-navigation-without-resolve': 'off'
+		}
 	}
 );
