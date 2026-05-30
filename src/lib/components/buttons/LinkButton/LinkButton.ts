@@ -8,10 +8,7 @@ import type { ButtonSize, ButtonVariant } from '$lib/types.js';
  * An anchor (`<a>`) styled as a cyberpunk button.
  * Visited link color is automatically derived via `data-variant`.
  */
-export interface LinkButtonProps extends Omit<
-	HTMLAnchorAttributes,
-	'class' | 'children' | 'href'
-> {
+export interface LinkButtonProps extends Omit<HTMLAnchorAttributes, 'class' | 'children' | 'href'> {
 	/**
 	 * Visual style variant.
 	 * @default 'primary'

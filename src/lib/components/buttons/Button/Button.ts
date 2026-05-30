@@ -7,10 +7,7 @@ import type { ButtonSize, ButtonVariant } from '$lib/types.js';
  *
  * A versatile cyberpunk-styled action button built on top of `cybercore-css`.
  */
-export interface ButtonProps extends Omit<
-	HTMLButtonAttributes,
-	'class' | 'children' | 'disabled'
-> {
+export interface ButtonProps extends Omit<HTMLButtonAttributes, 'class' | 'children' | 'disabled'> {
 	/**
 	 * Visual style variant.
 	 * @default 'primary'

@@ -22,6 +22,7 @@ export default defineConfig({
 				extends: './vite.config.ts',
 				test: {
 					name: 'client',
+					globals: true,
 					browser: {
 						enabled: true,
 						provider: playwright(),

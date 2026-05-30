@@ -1,13 +1,14 @@
 <script lang="ts">
 	import type { ButtonProps } from './Button.js';
-	import type { CyberDefaults } from '$lib/types.js';
 
-	import { getContext } from 'svelte';
-	import { cn } from '$lib/utils/cn.js';
+	import {
+		computeButtonClasses,
+		getButtonDefaults,
+		resolveButtonSize,
+		resolveButtonVariant
+	} from '../button-core.js';
 
-	const cyberDefaults =
-		(getContext('cyber:defaults') as CyberDefaults) || {};
-	const buttonDefaults = cyberDefaults.button || {};
+	const buttonDefaults = getButtonDefaults();
 
 	let {
 		variant = buttonDefaults.variant ?? 'primary',
@@ -20,31 +21,10 @@
 		...rest
 	}: ButtonProps = $props();
 
-	const variantClassMap: Record<string, string> = {
-		primary: '',
-		danger: 'cyber-btn--magenta',
-		success: 'cyber-btn--green',
-		warning: 'cyber-btn--yellow',
-		secondary: ''
-	};
+	const resolvedVariant = $derived(resolveButtonVariant(variant));
+	const resolvedSize = $derived(resolveButtonSize(size));
 
-	const sizeClassMap: Record<string, string> = {
-		small: 'cyber-btn--sm',
-		default: '',
-		large: 'cyber-btn--lg'
-	};
-
-	const resolvedVariant = variant ?? 'primary';
-	const resolvedSize = size ?? 'default';
-
-	const buttonClasses = cn(
-		'cyber-btn',
-		variantClassMap[resolvedVariant],
-		sizeClassMap[resolvedSize],
-		(outline || dashed) && 'cyber-btn--ghost',
-		dashed && 'cyber-btn--dashed',
-		className
-	);
+	const buttonClasses = $derived(computeButtonClasses(variant, size, outline, dashed, className));
 </script>
 
 <button
