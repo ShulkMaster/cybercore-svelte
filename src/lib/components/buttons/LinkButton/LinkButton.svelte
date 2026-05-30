@@ -1,24 +1,13 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
-	import type { HTMLButtonAttributes } from 'svelte/elements';
+	import type { LinkButtonProps } from './LinkButton.js';
+	import type { CyberDefaults } from '$lib/types.js';
+
 	import { getContext } from 'svelte';
 	import { cn } from '$lib/utils/cn.js';
 
-	export interface ButtonProps extends Omit<
-		HTMLButtonAttributes,
-		'class' | 'children' | 'disabled'
-	> {
-		variant?: 'primary' | 'danger' | 'success' | 'warning' | 'secondary';
-		size?: 'small' | 'default' | 'large';
-		outline?: boolean;
-		dashed?: boolean;
-		disabled?: boolean;
-		class?: string;
-		children?: Snippet;
-	}
 
 	const cyberDefaults =
-		(getContext('cyber:defaults') as import('$lib/CyberTheme.svelte').CyberDefaults) || {};
+		(getContext('cyber:defaults') as CyberDefaults) || {};
 	const buttonDefaults = cyberDefaults.button || {};
 
 	let {
@@ -27,10 +16,11 @@
 		outline = buttonDefaults.outline ?? false,
 		dashed = buttonDefaults.dashed ?? false,
 		disabled = false,
+		href,
 		class: className = '',
 		children,
 		...rest
-	}: ButtonProps = $props();
+	}: LinkButtonProps = $props();
 
 	const variantClassMap: Record<string, string> = {
 		primary: '',
@@ -59,42 +49,39 @@
 	);
 </script>
 
-<button
+<a
 	class={buttonClasses}
-	{disabled}
+	{href}
 	data-variant={resolvedVariant}
 	data-size={resolvedSize}
 	data-outline={outline || undefined}
 	data-dashed={dashed || undefined}
+	aria-disabled={disabled || undefined}
 	{...rest}
 >
 	{@render children?.()}
-</button>
+</a>
 
 <style lang="scss">
-	/* Secondary variant - muted chrome styling derived from data attribute */
 	.cyber-btn[data-variant='secondary'] {
 		--btn-color: var(--cyber-chrome-400);
 		--btn-glow: 0 0 12px rgba(116, 125, 153, 0.4);
 	}
 
-	/* Custom dashed support (in addition to --ghost) */
 	.cyber-btn--dashed {
 		border-style: dashed;
 	}
 
-	/* Ensure proper disabled cursor and interaction for all variants */
-	.cyber-btn:disabled,
-	.cyber-btn[disabled] {
-		opacity: 0.4;
-		cursor: not-allowed;
+	.cyber-btn[aria-disabled='true'],
+	.cyber-btn[aria-disabled='true']:hover {
+		opacity: 0.5;
 		pointer-events: none;
-		filter: grayscale(40%);
+		cursor: not-allowed;
 	}
 
-	/* Additional polish for text buttons */
 	.cyber-btn {
 		white-space: nowrap;
 		user-select: none;
+		text-decoration: none;
 	}
 </style>

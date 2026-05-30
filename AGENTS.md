@@ -41,7 +41,7 @@ Other LLM docs: [llms.txt](./llms.txt) (excellent for Context7)
 ## TypeScript Rules ("Add TS" — Follow Exactly)
 
 - **Every** `.svelte` file that contains logic uses `<script lang="ts">`.
-- Define component props as an exported interface **inside** the component:
+- Define component props (and all supporting types) in the companion `ComponentName.ts` file (never inside the `.svelte` file itself).
   ```ts
   export interface ButtonProps extends Omit<
   	HTMLButtonAttributes,
@@ -55,13 +55,134 @@ Other LLM docs: [llms.txt](./llms.txt) (excellent for Context7)
   ```ts
   let { variant = 'primary', class: className = '', children, ...rest }: ButtonProps = $props();
   ```
-- Re-export the Props type from the component's `index.ts` (and bubble up through `src/lib/components/index.ts`).
+- Re-export the Props type (and everything else public) from the component folder's `index.ts`, then bubble up through the group and library root `index.ts` files.
 - `pnpm check` (svelte-check + the project's tsconfig) **must** pass before you consider work done.
 - Prefer `Record<string, string>` for small maps over `any`.
 - Passthrough `...rest` is acceptable; avoid `any` elsewhere.
 - Ambient types live in `src/app.d.ts` (standard SvelteKit).
 
 The project is intentionally strict. TypeScript is not optional.
+
+---
+
+## Import Ordering (Enforced in Components)
+
+Inside every `.svelte` component's `<script lang="ts">` block, imports **must** be grouped in this exact order:
+
+1. **`import type`** — All type-only imports first (including from other `.ts` type files and Svelte types).
+2. **Named imports** — Regular named imports (e.g. from `'svelte'`, from local utilities).
+3. **Default imports** — Any `import Foo from '...'`.
+4. **Side-effect / non-code imports** — CSS, SCSS, or any import without a code extension (last).
+
+Example (correct order):
+
+```ts
+import type { Snippet } from 'svelte';
+import type { HTMLButtonAttributes } from 'svelte/elements';
+import type { ButtonProps, CyberDefaults } from './Button';
+
+import { getContext } from 'svelte';
+import { cn } from '$lib/utils/cn.js';
+
+// Side-effect imports last (if any)
+import './some-styles.scss';
+```
+
+**Why**: Predictability, better diffing, and consistency across the entire component library.
+
+---
+
+## Component Folder Structure (New Standard)
+
+Each individual component lives in its own folder:
+
+```
+src/lib/components/buttons/
+  Button/
+    Button.svelte
+    Button.test.svelte      # (when tests exist)
+    Button.ts               # Pure type definitions + TSDoc for this component only
+  IconButton/
+    IconButton.svelte
+    IconButton.ts
+  LinkButton/
+    ...
+```
+
+**The `index.ts` is the module/group barrel** (not per leaf component).
+
+- `src/lib/components/buttons/index.ts` = the **Button module** barrel.
+  - It exports **all** button-family components and their types (`Button`, `IconButton`, `LinkButton` + `ButtonProps`, etc.).
+- Future modules will follow the same pattern:
+  - `layout/index.ts` exports `Header`, `Grid`, `Drawer`, `Sidebar`, + their Props types, etc.
+  - `forms/index.ts`, `navigation/index.ts`, etc.
+
+This gives consumers clean imports like:
+```ts
+import { Button, ButtonProps, IconButton } from 'cyber-svelte/buttons';
+import { Header, Grid } from 'cyber-svelte/layout';
+```
+
+**The companion `.ts` type file is mandatory for new components.**
+
+### Purpose of `Button.ts`
+
+- Contains **only** TypeScript type definitions, interfaces, and TSDoc.
+- Acts as the single source of truth for the component's public TypeScript API.
+- Eliminates ugly inline type imports from `.svelte` files such as:
+  ```ts
+  // BAD — do not do this
+  import('$lib/CyberTheme.svelte').CyberDefaults
+  ```
+- Other components and the main `Button.svelte` itself import types from the sibling `.ts` file:
+  ```ts
+  import type { CyberDefaults } from './Button';
+  ```
+
+### TSDoc in Type Files
+
+- Use rich `/** TSDoc */` comments liberally in the `.ts` files.
+- **Type fidelity is mandatory**: If a prop is typed as `number` in the interface, document it as `number` (not `string | number`, not "a numeric value", etc.). The documentation must exactly match the TypeScript types so that Context7, IDEs, and human developers see consistent information.
+- These TSDoc comments are the primary source for Context7-powered documentation retrieval.
+
+Example skeleton for `Button.ts`:
+
+```ts
+import type { Snippet } from 'svelte';
+import type { HTMLButtonAttributes } from 'svelte/elements';
+
+/** Supported visual variants for cyberpunk buttons. */
+export type ButtonVariant = 'primary' | 'danger' | 'success' | 'warning' | 'secondary';
+
+/** Size scale used across the button family. */
+export type ButtonSize = 'small' | 'default' | 'large';
+
+export interface ButtonProps extends Omit<
+  HTMLButtonAttributes,
+  'class' | 'children' | 'disabled'
+> {
+  /** Visual style of the button. Defaults to 'primary'. */
+  variant?: ButtonVariant;
+
+  /** Size variant. Defaults to 'default'. */
+  size?: ButtonSize;
+
+  /** When true, renders a ghost/outline style. */
+  outline?: boolean;
+
+  // ... more props with excellent TSDoc
+}
+
+/** Internal defaults shape provided by CyberTheme context. */
+export interface CyberDefaults {
+  button?: {
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+    outline?: boolean;
+    dashed?: boolean;
+  };
+}
+```
 
 ---
 
@@ -94,11 +215,12 @@ The project is intentionally strict. TypeScript is not optional.
 4. **Custom SCSS is only for augmentation**, never for re-implementing cybercore primitives.
 5. Consumer `class` prop is **always** merged with `cn(...)` (see below).
 
-**Reference implementation** (copy this pattern for new button-like components):
+**Reference implementation** (copy this pattern for new components):
 
-- `src/lib/components/buttons/Button.svelte`
-- `src/lib/components/buttons/IconButton.svelte`
-- `src/lib/components/buttons/LinkButton.svelte`
+- `src/lib/components/buttons/Button/` (folder with `Button.svelte` + `Button.ts`)
+- `src/lib/components/buttons/IconButton/`
+- `src/lib/components/buttons/LinkButton/`
+- Module barrel at `src/lib/components/buttons/index.ts` (exports the entire button family)
 
 **Theme / Defaults customization**: Use the `<CyberTheme>` component. It supports:
 
@@ -127,20 +249,27 @@ Re-exported from the library root for consumers.
 
 ## Component Development Guidelines
 
-**Location rule**: All UI primitives live under `src/lib/components/<group>/` (current group = `buttons`).
+**Location rule**: All UI primitives live under `src/lib/components/<group>/<ComponentName>/` using the per-component folder structure defined above (current group = `buttons`).
 
 **Canonical addition steps** (identical to README):
 
-1. Create the component in an appropriate group folder (e.g. `src/lib/components/buttons/MyNewThing.svelte`).
-2. Export it (and its Props type) from that group's `index.ts`.
-3. Re-export from `src/lib/components/index.ts`.
+1. Create the component folder following the standard layout:
+   - `Button/Button.svelte`
+   - `Button/Button.ts` (types + rich TSDoc)
+   - `Button/Button.test.svelte` (when tests are added)
+2. Export the component from `buttons/index.ts` (the module barrel).
+3. Export the Props type from the component's `Button.ts`, then re-export it from the module barrel `buttons/index.ts`.
+4. Re-export the whole module from the library root `src/lib/components/index.ts` (usually via `export * from './buttons/index.js'`).
 4. Add a matching `.stories.svelte` in `src/stories/` using `defineMeta` from `@storybook/addon-svelte-csf`.
 5. Update Storybook docs / README if the surface area changes.
 
 **Required traits of every new component**:
 
-- Full TypeScript Props interface as shown above.
-- Side-effect import of cybercore CSS when using its classes.
+- Follows the per-component folder structure (`ComponentName/ComponentName.svelte + ComponentName.ts`).
+- `ComponentName.ts` contains the exported Props interface + all supporting types with rich, type-accurate TSDoc.
+- The `.svelte` file imports its own types from the sibling `ComponentName.ts` (never does `import('.../Foo.svelte').SomeType`).
+- The module barrel (`buttons/index.ts`, `layout/index.ts`, etc.) is the place that aggregates and re-exports all components + types for that module.
+- Side-effect import of cybercore CSS happens only inside `<CyberTheme>`.
 - `data-*` attributes for anything that needs SCSS targeting.
 - `<style lang="scss">` only when truly needed.
 - Matching Storybook story exercising variants, sizes, states, disabled, etc.
@@ -193,9 +322,13 @@ Run `pnpm lint` and `pnpm format` before finishing any work.
 - Using `npm` commands or assuming npm/yarn.
 - Ignoring data attributes and trying to do everything in JS class strings.
 - Placing new components directly under `components/` instead of a semantic group folder.
-- Breaking the library export surface (always update the index files).
+- Breaking the library export surface (always update the module barrel `xxx/index.ts`).
+- Importing types directly from `.svelte` files instead of the companion `ComponentName.ts`.
+- Violating the strict 4-group import ordering inside component `<script>` blocks.
+- Writing TSDoc that does not exactly match the TypeScript types (especially important for Context7 accuracy).
+- Putting an `index.ts` inside individual component folders instead of using the module-level barrel (`buttons/index.ts`, `layout/index.ts`, etc.).
 
-When in doubt, **open the three existing button files and copy their structure exactly**.
+When in doubt, open an existing component folder (e.g. `buttons/Button/`) + the module barrel (`buttons/index.ts`) and copy the structure.
 
 ---
 
@@ -210,6 +343,6 @@ When in doubt, **open the three existing button files and copy their structure e
 
 ---
 
-**Last updated**: 2026 (initial creation after pnpm + cybercore-css + buttons migration)
+**Last updated**: 2026 (added import ordering, per-component folder structure with companion `.ts` type files, and TSDoc requirements for Context7 fidelity)
 
 Keep this file concise, accurate, and up-to-date as the project evolves. It is the single source of truth for how Grok should behave inside this codebase.
