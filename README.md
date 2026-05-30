@@ -1,15 +1,19 @@
 # cyber-svelte
 
-A modern Svelte 5 UI component library with first-class Storybook support for component development and documentation.
+Svelte 5 cyberpunk UI component library built on [cybercore-css](https://github.com/sebyx07/cybercore-css).
+
+A collection of futuristic, neon-styled primitives (buttons, etc.) with the signature cybercore aesthetic: glowing borders, asymmetric cut corners, slide-fill hovers, and dark-first design tokens.
 
 ## Features
 
 - **Svelte 5** (Runes, snippets, full TypeScript)
-- Clean SCSS styling with support for variants, sizes, and theming
+- **cybercore-css** foundation — pure CSS cyberpunk design system (neon, glitch-ready, accessible)
+- Components: `Button`, `IconButton`, `LinkButton` with semantic variants + outline/dashed support
 - **Storybook 10** with Svelte CSF for interactive component previews (`pnpm storybook`)
 - Component + interaction testing via Vitest + Playwright
 - Built with `@sveltejs/package` for clean library distribution
 - ESLint + Prettier configured
+- Context7 AI docs ready (`llms.txt`)
 
 ## Getting Started
 
@@ -25,7 +29,7 @@ Use **Storybook** for rapid iteration on your UI components:
 pnpm storybook
 ```
 
-Open http://localhost:6006 — every component story lives in `src/stories/`. Stories can import directly from `$lib`.
+Open http://localhost:6006 — component stories are colocated inside each component folder (e.g. `Button/Button.stories.svelte`) next to the source, types, and tests. Stories import the sibling component directly.
 
 ### Library Development
 
@@ -54,36 +58,64 @@ This produces the distributable package in `dist/` (entry: `src/lib/index.ts`).
 
 ```
 src/lib/
-├── components/          # Your UI components go here
-│   └── button/
-│       ├── Button.svelte
-│       └── index.ts
+├── components/
+│   └── buttons/                  # Button family (internal shared logic in button-core.ts — never public)
+│       ├── Button/
+│       │   ├── Button.svelte
+│       │   ├── Button.ts
+│       │   ├── Button.svelte.test.ts   # Vitest browser + vitest-browser-svelte (globals enabled)
+│       │   └── Button.stories.svelte
+│       ├── IconButton/
+│       ├── LinkButton/
+│       ├── index.ts                  # Public barrel (components + Props types only)
+│       └── button-core.ts            # Private: defaults merging, variantClassMap, computeButtonClasses etc.
 ├── utils/
-│   └── cn.ts            # Simple class merging helper (clsx)
-└── index.ts             # Public exports
+│   └── cn.ts              # Simple class merging helper (clsx)
+└── index.ts               # Public exports
 
-src/stories/             # Storybook stories (use these for previews)
+# Component folders contain colocated: *.svelte + *.ts + *.svelte.test.ts (or .test.svelte) + *.stories.svelte
+# (central src/stories/ only holds shared docs like Configure.mdx + assets)
 ```
 
 ### Adding a New Component
 
-1. Create `src/lib/components/my-component/MyComponent.svelte`
-2. Export it from `src/lib/components/my-component/index.ts`
+1. Create `src/lib/components/buttons/MyNewButton.svelte` (or appropriate group folder)
+2. Export it from the group `index.ts`
 3. Re-export from `src/lib/components/index.ts`
-4. Add a `.stories.svelte` file in `src/stories/` (or co-located)
-5. Document usage and variants in Storybook
+4. Add a colocated `.stories.svelte` inside the component folder (e.g. `MyButton/MyButton.stories.svelte`)
+5. (When adding tests) Add colocated `MyButton.svelte.test.ts` using vitest-browser-svelte + globals
+6. Document usage and variants in Storybook
+
+All button components follow the same API:
+
+- `variant`: primary | danger | success | warning | secondary
+- `size`: small | default | large
+- `outline`, `dashed`, `disabled` props
+- LinkButton derives visited colors from the `variant` via `data-variant` attribute selectors
 
 ## Usage in Consumer Apps
 
 ```svelte
 <script>
-	import { Button } from 'cyber-svelte';
+	import { Button, IconButton, LinkButton, CyberTheme } from 'cyber-svelte';
 </script>
 
-<Button variant="outline" size="lg" onclick={() => alert('Clicked!')}>Click me</Button>
+<!-- Render CyberTheme once near the root of your app (recommended) -->
+<CyberTheme>
+	<Button variant="danger" size="large" dashed onclick={deleteNode}>TERMINATE</Button>
+
+	<IconButton variant="success" aria-label="Confirm">✓</IconButton>
+
+	<LinkButton href="/logs" variant="primary" outline>ACCESS LOGS</LinkButton>
+</CyberTheme>
 ```
 
-> **Note**: Components are styled with SCSS. Each component includes its own encapsulated styles. You can easily override styles or import the component's SCSS for deeper customization.
+**Styling note**: You must include the `cybercore-css` stylesheet once in your application. The easiest ways are:
+
+1. Render `<CyberTheme>` once at the root (it imports the styles for you).
+2. Or manually import it: `import 'cybercore-css/dist/cybercore.css';`
+
+The full cyberpunk aesthetic comes from cybercore-css CSS variables and `.cyber-btn` classes. You can customize the theme globally using the `vars` prop on `CyberTheme`.
 
 ## Publishing
 
