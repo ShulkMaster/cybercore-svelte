@@ -242,6 +242,100 @@ All button components read from this context automatically.
 
 ---
 
+## Storybook Stories (Svelte 5 + addon-svelte-csf v5)
+
+Stories are colocated `ComponentName.stories.svelte` files using `defineMeta` from `@storybook/addon-svelte-csf`. Import the component from the sibling `.svelte` file (never the barrel).
+
+### Infrastructure
+
+- Global `<CyberTheme>` decorator in `.storybook/preview.ts` — do **not** wrap stories manually or import CSS per-story.
+- Run locally: `pnpm storybook`
+
+### Choose the right story pattern
+
+| Pattern | When to use | Reference |
+|---------|-------------|-----------|
+| **Plain args** | Component has no `children?: Snippet` prop | `SegmentedGauge.stories.svelte` |
+| **Default `render` template** | Component uses `{@render children?.()}`; need Controls-friendly args | `Button.stories.svelte` |
+| **Slot content** | Snippet children with static text per story | `<Story args={{...}}>text</Story>` |
+| **`asChild`** | Static composition with nested markup; args/Controls not needed | `Card.stories.svelte` (last story) |
+
+### Props-only components (plain args)
+
+```svelte
+<script module>
+	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import SegmentedGauge from './SegmentedGauge.svelte';
+
+	const { Story } = defineMeta({
+		title: 'Gauges/SegmentedGauge',
+		component: SegmentedGauge,
+		tags: ['autodocs']
+	});
+</script>
+
+<Story name="Default" args={{ value: 0, label: 'BETA ENERGY' }} />
+```
+
+### Snippet-children components (default `render` template)
+
+Svelte 5 `children` is a **Snippet** (function), not a string. Use a shared `render` template and a story-only `label` arg (not `children` in args):
+
+```svelte
+<script module>
+	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import Button from './Button.svelte';
+
+	const { Story } = defineMeta({
+		title: 'Buttons/Button',
+		component: Button,
+		tags: ['autodocs'],
+		render: template
+	});
+</script>
+
+{#snippet template(args)}
+	{@const { label, ...props } = args}
+	<Button {...props}>{label}</Button>
+{/snippet}
+
+<Story name="Primary" args={{ label: 'EXECUTE' }} />
+<Story name="Danger" args={{ variant: 'danger', label: 'TERMINATE' }} />
+```
+
+Copy this pattern for `IconButton`, `LinkButton`, `Card`, and any future component with `children?: Snippet`.
+
+### Alternative: slot content for static text
+
+```svelte
+<Story name="Primary" args={{ href: '#' }}>ACCESS NODE</Story>
+```
+
+Slot content becomes the real snippet; other props stay in `args`.
+
+### Complex static markup (`asChild`)
+
+```svelte
+<Story name="Custom Class + Nested Content" asChild>
+	<Card class="custom-demo-card">
+		<div>SYSTEM STATUS</div>
+	</Card>
+</Story>
+```
+
+`asChild` ignores `args` — use only when Controls are not needed.
+
+### Anti-pattern (never do this)
+
+```svelte
+<!-- BAD: causes "snippet is not a function" and blank/unstyled canvas -->
+<Story name="Primary" args={{ children: 'EXECUTE' }} />
+```
+
+`@storybook/addon-svelte-csf` v5 does **not** convert string `children` in `args` to Snippets.
+
+---
+
 ## The `cn` Utility
 
 ```ts
@@ -272,7 +366,7 @@ Re-exported from the library root for consumers.
 2. Export the component from `buttons/index.ts` (the module barrel).
 3. Export the Props type from the component's `Button.ts`, then re-export it from the module barrel `buttons/index.ts`.
 4. Re-export the whole module from the library root `src/lib/components/index.ts` (usually via `export * from './buttons/index.js'`).
-5. Inside the colocated `.stories.svelte`, import the component directly from the sibling `.svelte` file (e.g. `import Button from './Button.svelte'`) and use `defineMeta` from `@storybook/addon-svelte-csf`.
+5. Inside the colocated `.stories.svelte`, import the component directly from the sibling `.svelte` file (e.g. `import Button from './Button.svelte'`) and use `defineMeta` from `@storybook/addon-svelte-csf`. Follow the correct story pattern from **Storybook Stories (Svelte 5)** above (plain args vs `render` template + `label` vs `asChild`).
 6. Update Storybook docs / README if the surface area changes.
 
 **Required traits of every new component**:
@@ -302,11 +396,36 @@ pnpm test               # Vitest (browser mode)
 pnpm prepack            # library build + publint (what consumers get)
 pnpm build              # full site + library
 pnpm build-storybook
+pnpm sonar              # SonarQube scan (local instance, see below)
 ```
 
 **Never** use `npm run ...` or `npx ...` inside this repo (except where a tool explicitly demands it, which is rare).
 
+### SonarQube (local instance)
+
+- **Project key**: `cyber-svelte` (see `sonar-project.properties`, `.sonarlint/connectedMode.json`)
+- **Dashboard**: http://localhost:9000/dashboard?id=cyber-svelte
+- **Run scan**: `pnpm sonar` (local SonarQube on `:9000`, podman scanner; `.env` supplies `SONAR_TOKEN` via `--env-file`)
+- **Query via MCP**: `search_my_sonarqube_projects`, `get_component_measures`, `get_project_quality_gate_status`, `search_sonar_issues_in_projects` (all use `projectKey: "cyber-svelte"`)
+- Sources analyzed: `src/lib` only (stories, tests, configs excluded)
+
 **Known minor inconsistency** (as of plan creation): `package.json` still contains two internal `"npm run"` strings in the `build` and `test` scripts. Prefer fixing them to `pnpm` when you touch the file.
+
+---
+
+## Publishing (Verdaccio)
+
+Full runbook: [docs/PUBLISH.md](./docs/PUBLISH.md)
+
+Summary for agents:
+
+1. **Check registry** — `pnpm view cyber-svelte version --registry http://localhost:4873/` and compare with `package.json` `"version"`.
+2. **Bump semver** — patch (fixes/docs), minor (new backward-compatible features), or major (breaking changes). Version must be strictly greater than registry.
+3. **Quality gate** — `pnpm check && pnpm lint && pnpm test`
+4. **Build & publish** — `pnpm prepack` → optional `pnpm pack` → `pnpm publish --registry http://localhost:4873/ --no-git-checks`
+5. **Cleanup** — `rm -rf dist/ && rm -f cyber-svelte-*.tgz`
+
+Never commit `dist/` or `.tgz` artifacts. Use **pnpm publish** only.
 
 ---
 
@@ -341,6 +460,8 @@ Run `pnpm lint` and `pnpm format` before finishing any work.
 - Writing TSDoc that does not exactly match the TypeScript types (especially important for Context7 accuracy).
 - Putting an `index.ts` inside individual component folders instead of using the module-level barrel (`buttons/index.ts`, `layout/index.ts`, etc.).
 - Leaving Storybook stories in the old central `src/stories/` folder instead of colocating them as `ComponentName.stories.svelte` inside the component folder (types + source + test + stories together).
+- Passing `children` as a plain string in Storybook `args` (e.g. `args={{ children: 'EXECUTE' }}`) — Svelte 5 expects a Snippet; causes `snippet is not a function` and blank canvas. Use `render` template + `label` arg, slot content, or `asChild` instead.
+- Committing or leaving `cyber-svelte-*.tgz` pack files, or forgetting to delete `dist/` and `.tgz` after publish.
 
 When in doubt, open an existing component folder (e.g. `buttons/Button/`) + the module barrel (`buttons/index.ts`) and copy the structure.
 
@@ -350,6 +471,7 @@ When in doubt, open an existing component folder (e.g. `buttons/Button/`) + the 
 
 - [README.md](./README.md) — human onboarding + usage examples
 - [llms.txt](./llms.txt) — optimized for Context7 and other LLMs
+- [docs/PUBLISH.md](./docs/PUBLISH.md) — Verdaccio publish runbook (version check, semver bump, build, cleanup)
 - cybercore-css docs & demo: https://sebyx07.github.io/cybercore-css/
 - Global pnpm rule: `~/.grok/memory/MEMORY.md`
 - Svelte 5 runes + snippets docs
@@ -357,6 +479,6 @@ When in doubt, open an existing component folder (e.g. `buttons/Button/`) + the 
 
 ---
 
-**Last updated**: 2026 (added internal `button-core.ts` for DRY button logic (context defaults, maps, class computation) — private to buttons/ module, never barrel-exported; added colocated `*.svelte.test.ts` exercising variants/states/clicks/disabled/reactivity/a11y via Vitest browser + vitest-browser-svelte (globals configured); updated test naming + structure examples; fixed Storybook stories for Button/IconButton/LinkButton by adding global `<CyberTheme>` decorator in `.storybook/preview.ts` — root cause was missing context + unreliable CSS injection in isolated story renders without the provider wrapper)
+**Last updated**: 2026 (added **Storybook Stories (Svelte 5)** section — addon-svelte-csf v5 patterns: plain args, `render` template + `label`, slot content, `asChild`; anti-pattern for string `children` in args; added **Publishing (Verdaccio)** summary + [docs/PUBLISH.md](./docs/PUBLISH.md) runbook; prior: `button-core.ts`, colocated tests, global `<CyberTheme>` decorator in `.storybook/preview.ts`)
 
 Keep this file concise, accurate, and up-to-date as the project evolves. It is the single source of truth for how Grok should behave inside this codebase.

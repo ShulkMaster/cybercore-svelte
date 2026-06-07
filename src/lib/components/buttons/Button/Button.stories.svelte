@@ -5,7 +5,8 @@
 	const { Story } = defineMeta({
 		title: 'Buttons/Button',
 		component: Button,
-		tags: ['autodocs']
+		tags: ['autodocs'],
+		render: template
 	});
 </script>
 
@@ -15,26 +16,31 @@
   Run `pnpm storybook` to preview interactively.
 -->
 
-<Story name="Primary" args={{ children: 'EXECUTE' }} />
+{#snippet template(args)}
+	{@const { label, ...props } = args}
+	<Button {...props}>{label}</Button>
+{/snippet}
 
-<Story name="Danger" args={{ variant: 'danger', children: 'TERMINATE' }} />
+<Story name="Primary" args={{ label: 'EXECUTE' }} />
 
-<Story name="Success" args={{ variant: 'success', children: 'CONFIRM' }} />
+<Story name="Danger" args={{ variant: 'danger', label: 'TERMINATE' }} />
 
-<Story name="Warning" args={{ variant: 'warning', children: 'CAUTION' }} />
+<Story name="Success" args={{ variant: 'success', label: 'CONFIRM' }} />
 
-<Story name="Secondary" args={{ variant: 'secondary', children: 'CANCEL' }} />
+<Story name="Warning" args={{ variant: 'warning', label: 'CAUTION' }} />
 
-<Story name="Outline" args={{ outline: true, children: 'OUTLINE' }} />
+<Story name="Secondary" args={{ variant: 'secondary', label: 'CANCEL' }} />
 
-<Story name="Dashed" args={{ dashed: true, children: 'DASHED BORDER' }} />
+<Story name="Outline" args={{ outline: true, label: 'OUTLINE' }} />
 
-<Story name="Danger Dashed" args={{ variant: 'danger', dashed: true, children: 'DANGER DASHED' }} />
+<Story name="Dashed" args={{ dashed: true, label: 'DASHED BORDER' }} />
 
-<Story name="Small" args={{ size: 'small', children: 'SMALL' }} />
+<Story name="Danger Dashed" args={{ variant: 'danger', dashed: true, label: 'DANGER DASHED' }} />
 
-<Story name="Large" args={{ size: 'large', children: 'LARGE TARGET' }} />
+<Story name="Small" args={{ size: 'small', label: 'SMALL' }} />
 
-<Story name="Disabled" args={{ disabled: true, children: 'DISABLED' }} />
+<Story name="Large" args={{ size: 'large', label: 'LARGE TARGET' }} />
 
-<Story name="Danger Disabled" args={{ variant: 'danger', disabled: true, children: 'LOCKED' }} />
+<Story name="Disabled" args={{ disabled: true, label: 'DISABLED' }} />
+
+<Story name="Danger Disabled" args={{ variant: 'danger', disabled: true, label: 'LOCKED' }} />

@@ -22,6 +22,9 @@
 		"url": ""
 	},
 	"homepage": "",
+	"publishConfig": {
+		"registry": "http://localhost:4873/"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build && pnpm prepack",
@@ -35,7 +38,8 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"storybook": "storybook dev -p 6006",
-		"build-storybook": "storybook build"
+		"build-storybook": "storybook build",
+		"sonar": "podman run --rm --network host --env-file .env -v \"$(pwd):/usr/src\" sonarsource/sonar-scanner-cli"
 	},
 	"files": [
 		"dist",
@@ -60,6 +64,14 @@
 		"./buttons": {
 			"types": "./dist/components/buttons/index.d.ts",
 			"svelte": "./dist/components/buttons/index.js"
+		},
+		"./cards": {
+			"types": "./dist/components/cards/index.d.ts",
+			"svelte": "./dist/components/cards/index.js"
+		},
+		"./gauges": {
+			"types": "./dist/components/gauges/index.d.ts",
+			"svelte": "./dist/components/gauges/index.js"
 		}
 	},
 	"peerDependencies": {

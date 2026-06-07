@@ -5,7 +5,8 @@
 	const { Story } = defineMeta({
 		title: 'Buttons/LinkButton',
 		component: LinkButton,
-		tags: ['autodocs']
+		tags: ['autodocs'],
+		render: template
 	});
 </script>
 
@@ -15,23 +16,28 @@
   Supports the full variant / size / outline / dashed / disabled API.
 -->
 
-<Story name="Primary" args={{ href: '#', children: 'ACCESS NODE' }} />
+{#snippet template(args)}
+	{@const { label, ...props } = args}
+	<LinkButton {...props}>{label}</LinkButton>
+{/snippet}
 
-<Story name="Danger" args={{ href: '#', variant: 'danger', children: 'ABORT SEQUENCE' }} />
+<Story name="Primary" args={{ href: '#', label: 'ACCESS NODE' }} />
+
+<Story name="Danger" args={{ href: '#', variant: 'danger', label: 'ABORT SEQUENCE' }} />
 
 <Story
 	name="Success Outline"
-	args={{ href: '#', variant: 'success', outline: true, children: 'VIEW LOGS' }}
+	args={{ href: '#', variant: 'success', outline: true, label: 'VIEW LOGS' }}
 />
 
 <Story
 	name="Warning Dashed"
-	args={{ href: '#', variant: 'warning', dashed: true, children: 'SYSTEM ALERT' }}
+	args={{ href: '#', variant: 'warning', dashed: true, label: 'SYSTEM ALERT' }}
 />
 
 <Story
 	name="Secondary Disabled"
-	args={{ href: '#', variant: 'secondary', disabled: true, children: 'ARCHIVED' }}
+	args={{ href: '#', variant: 'secondary', disabled: true, label: 'ARCHIVED' }}
 />
 
-<Story name="Large Primary" args={{ href: '#', size: 'large', children: 'ENTER THE GRID' }} />
+<Story name="Large Primary" args={{ href: '#', size: 'large', label: 'ENTER THE GRID' }} />
