@@ -101,10 +101,15 @@ Notes:
 - `pnpm prepack` is the library build (`dist/`). You do **not** need `pnpm build` (that also builds the SvelteKit showcase site).
 - `publishConfig.registry` in `package.json` already points at Verdaccio; the explicit `--registry` flag is included for clarity.
 - `--no-git-checks` skips git cleanliness checks that can block publish in dev workflows.
-- If publish fails with an auth error, register with Verdaccio:
+- **Auth required** — local Verdaccio config sets `publish: $authenticated` (see `~/.config/verdaccio/config.yaml`). Install works without login; publish does not.
+- One-time login (Option A — recommended):
   ```bash
   npm adduser --registry http://localhost:4873/
+  # username / password / email — any values for local dev
+  npm whoami --registry http://localhost:4873/   # should print your username
   ```
+  Token is stored in `~/.npmrc` as `//localhost:4873/:_authToken=...`. `pnpm publish` and `npm publish` both use it.
+- Existing htpasswd user but forgot password: use `npm login --registry http://localhost:4873/` with that username, or register another user via `npm adduser`.
 
 ---
 

@@ -13,6 +13,7 @@
 Current scope: high-quality button family (`Button`, `IconButton`, `LinkButton`) + supporting infrastructure (Storybook, tests, library packaging).
 
 Human docs: [README.md](./README.md)  
+Consumer override guide: [docs/CYBERCORE_OVERRIDES.md](./docs/CYBERCORE_OVERRIDES.md) (glassmorphism, tokens, when to override where)  
 Other LLM docs: [llms.txt](./llms.txt) (excellent for Context7)
 
 ---

@@ -1,4 +1,5 @@
 export * from './buttons/index.js';
+export * from './Tag/index.js';
 export * from './cards/index.js';
 export * from './gauges/index.js';
 

@@ -1,3 +1,5 @@
+import type { TagDefaults } from './components/Tag/Tag.js';
+
 /**
  * Shared type definitions for the cyber-svelte design system.
  * These live in pure .ts files so that no code ever needs to import types from .svelte files.
@@ -20,6 +22,7 @@ export interface CyberDefaults {
 		outline?: boolean;
 		dashed?: boolean;
 	};
+	tag?: TagDefaults;
 }
 
 /**
@@ -46,7 +49,7 @@ export interface CyberThemeProps {
 
 	/**
 	 * Provide default prop values for components via context.
-	 * Currently supported: `button`
+	 * Currently supported: `button`, `tag`
 	 */
 	defaults?: CyberDefaults;
 

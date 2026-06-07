@@ -1,6 +1,6 @@
 {
 	"name": "cyber-svelte",
-	"version": "0.0.1",
+	"version": "0.0.4",
 	"packageManager": "pnpm@10.33.4",
 	"description": "Svelte 5 cyberpunk UI component library built on cybercore-css",
 	"keywords": [
@@ -72,6 +72,10 @@
 		"./gauges": {
 			"types": "./dist/components/gauges/index.d.ts",
 			"svelte": "./dist/components/gauges/index.js"
+		},
+		"./tag": {
+			"types": "./dist/components/Tag/index.d.ts",
+			"svelte": "./dist/components/Tag/index.js"
 		}
 	},
 	"peerDependencies": {

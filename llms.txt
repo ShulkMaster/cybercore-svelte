@@ -86,6 +86,29 @@ Square icon-only button. Children should be an icon (emoji, SVG, or icon compone
 </LinkButton>
 ```
 
+## Badges API
+
+### Tag
+Decorative inline badge on `.cyber-badge`. Filled by default; hover glow only (no slide-fill).
+
+- `variant`: 'primary' | 'danger' | 'success' | 'warning' | 'secondary' (default: 'primary')
+- `size`: 'small' | 'default' | 'large'
+- `outline`: boolean — ghost style (replaces legacy variant="outline")
+- `filled`: boolean — solid fill (default: true; ignored when outline)
+- `disabled`: boolean — dashed border, desaturated via color-mix
+
+```svelte
+<script>
+  import { Tag } from 'cyber-svelte/tag';
+</script>
+
+<Tag variant="success">READY</Tag>
+<Tag outline>IMG</Tag>
+<Tag disabled>LOCKED</Tag>
+```
+
+Import path: `cyber-svelte/tag` or root `cyber-svelte` barrel.
+
 ## Styling & Theming
 
 - Built directly on cybercore-css CSS custom properties and component classes (`.cyber-btn` family).

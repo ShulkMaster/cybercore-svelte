@@ -117,6 +117,8 @@ All button components follow the same API:
 
 The full cyberpunk aesthetic comes from cybercore-css CSS variables and `.cyber-btn` classes. You can customize the theme globally using the `vars` prop on `CyberTheme`.
 
+For glassmorphism, app-level SCSS, and override patterns (what belongs in the library vs the consumer app), see [docs/CYBERCORE_OVERRIDES.md](./docs/CYBERCORE_OVERRIDES.md).
+
 ## Publishing
 
 Update `name`, `version`, `description`, `repository`, `author` and `license` in `package.json`.
