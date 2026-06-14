@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { CyberDefaults, CyberThemeProps } from './types.js';
+	import type { CyberThemeProps } from './types.js';
 	import { setContext, onMount } from 'svelte';
 	import 'cybercore-css/dist/cybercore.css';
 
@@ -14,7 +14,6 @@
 	 *     <YourApp />
 	 *   </CyberTheme>
 	 */
-	export type { CyberDefaults, CyberThemeProps };
 
 	let { vars = {}, defaults = {}, children }: CyberThemeProps = $props();
 

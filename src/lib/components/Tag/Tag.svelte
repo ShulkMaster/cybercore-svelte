@@ -17,6 +17,9 @@
 		outline = tagDefaults.outline ?? false,
 		filled = tagDefaults.filled,
 		disabled = false,
+		color,
+		closable = false,
+		onClose,
 		class: className = '',
 		children,
 		...rest
@@ -27,6 +30,12 @@
 	const resolvedMode = $derived(resolveTagMode(outline, filled, tagDefaults));
 
 	const tagClasses = $derived(computeTagClasses(variant, size, resolvedMode, className));
+	const customColorStyle = $derived(color ? `--tag-accent: ${color}` : undefined);
+
+	function handleClose(event: MouseEvent): void {
+		event.stopPropagation();
+		onClose?.(event);
+	}
 </script>
 
 <span
@@ -35,16 +44,74 @@
 	data-size={resolvedSize}
 	data-mode={resolvedMode}
 	data-disabled={disabled || undefined}
+	data-custom-color={color ? '' : undefined}
+	style={customColorStyle}
 	aria-disabled={disabled || undefined}
 	{...rest}
 >
-	{@render children?.()}
+	<span class="cyber-badge__content">
+		<span class="cyber-badge__label">
+			{@render children?.()}
+		</span>
+		{#if closable && !disabled}
+			<button
+				type="button"
+				class="cyber-badge__close"
+				aria-label="Remove tag"
+				onclick={handleClose}
+			>
+				×
+			</button>
+		{/if}
+	</span>
 </span>
 
 <style lang="scss">
 	.cyber-badge {
 		position: relative;
 		transition: box-shadow var(--transition-fast);
+	}
+
+	.cyber-badge__content {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		max-width: 100%;
+	}
+
+	.cyber-badge__label {
+		min-width: 0;
+	}
+
+	.cyber-badge__close {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 1rem;
+		height: 1rem;
+		padding: 0;
+		border: none;
+		border-radius: 2px;
+		font-size: 0.875rem;
+		line-height: 1;
+		color: inherit;
+		background: color-mix(in srgb, var(--tag-accent) 20%, transparent);
+		cursor: pointer;
+		opacity: 0.85;
+		transition:
+			opacity var(--transition-fast),
+			background var(--transition-fast);
+
+		&:hover {
+			opacity: 1;
+			background: color-mix(in srgb, var(--tag-accent) 35%, transparent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--cyber-cyan-500);
+			outline-offset: 1px;
+		}
 	}
 
 	/* Variant accent for glow (not currentColor — filled tags use dark text) */
@@ -66,6 +133,20 @@
 
 	.cyber-badge[data-variant='secondary'] {
 		--tag-accent: var(--cyber-chrome-400);
+	}
+
+	.cyber-badge[data-custom-color] {
+		border-color: color-mix(in srgb, var(--tag-accent) 70%, transparent);
+	}
+
+	.cyber-badge[data-custom-color][data-mode='filled'] {
+		color: var(--cyber-void-500);
+		background: var(--tag-accent);
+	}
+
+	.cyber-badge[data-custom-color][data-mode='outline'] {
+		color: var(--tag-accent);
+		background: transparent;
 	}
 
 	/* Outline — visible border, no fill */

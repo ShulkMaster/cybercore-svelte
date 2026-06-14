@@ -10,10 +10,11 @@
 
 `cyber-svelte` is a **publishable Svelte 5 component library** that delivers cyberpunk / neon-noir UI primitives. The visual foundation is the pure-CSS `cybercore-css` design system (glitch, neon glows, asymmetric cut corners, data-stream effects, dark-first tokens).
 
-Current scope: high-quality button family (`Button`, `IconButton`, `LinkButton`) + supporting infrastructure (Storybook, tests, library packaging).
+Current scope: button family (`Button`, `IconButton`, `LinkButton`), `Tag`, `Card`, `SegmentedGauge`, `Modal` (overlays), plus supporting infrastructure (Storybook, tests, library packaging).
 
 Human docs: [README.md](./README.md)  
 Consumer override guide: [docs/CYBERCORE_OVERRIDES.md](./docs/CYBERCORE_OVERRIDES.md) (glassmorphism, tokens, when to override where)  
+Ant Design API inspiration (prop naming, not visuals): [docs/ANT_DESIGN_API.md](./docs/ANT_DESIGN_API.md)  
 Other LLM docs: [llms.txt](./llms.txt) (excellent for Context7)
 
 ---
@@ -254,12 +255,12 @@ Stories are colocated `ComponentName.stories.svelte` files using `defineMeta` fr
 
 ### Choose the right story pattern
 
-| Pattern | When to use | Reference |
-|---------|-------------|-----------|
-| **Plain args** | Component has no `children?: Snippet` prop | `SegmentedGauge.stories.svelte` |
-| **Default `render` template** | Component uses `{@render children?.()}`; need Controls-friendly args | `Button.stories.svelte` |
-| **Slot content** | Snippet children with static text per story | `<Story args={{...}}>text</Story>` |
-| **`asChild`** | Static composition with nested markup; args/Controls not needed | `Card.stories.svelte` (last story) |
+| Pattern                       | When to use                                                          | Reference                          |
+| ----------------------------- | -------------------------------------------------------------------- | ---------------------------------- |
+| **Plain args**                | Component has no `children?: Snippet` prop                           | `SegmentedGauge.stories.svelte`    |
+| **Default `render` template** | Component uses `{@render children?.()}`; need Controls-friendly args | `Button.stories.svelte`            |
+| **Slot content**              | Snippet children with static text per story                          | `<Story args={{...}}>text</Story>` |
+| **`asChild`**                 | Static composition with nested markup; args/Controls not needed      | `Card.stories.svelte` (last story) |
 
 ### Props-only components (plain args)
 

@@ -1,6 +1,8 @@
 <script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { expect, userEvent, within } from 'storybook/test';
 	import Tag from './Tag.svelte';
+	import TagClosableHost from './TagClosableHost.svelte';
 
 	import type { TagProps } from './Tag.js';
 
@@ -12,6 +14,12 @@
 		tags: ['autodocs'],
 		render: template
 	});
+
+	async function playClosableClick(context: { canvasElement: HTMLElement }) {
+		const canvas = within(context.canvasElement);
+		await userEvent.click(canvas.getByRole('button', { name: 'Remove tag' }));
+		await expect(canvas.getByText('Close count: 1')).toBeVisible();
+	}
 </script>
 
 {#snippet template(args: StoryArgs)}
@@ -38,6 +46,22 @@
 <Story name="Disabled" args={{ disabled: true, label: 'DISABLED' }} />
 
 <Story name="Outline Disabled" args={{ outline: true, disabled: true, label: 'LOCKED' }} />
+
+<Story name="Custom Color" args={{ color: '#7b61ff', label: 'CUSTOM' }} />
+
+<Story name="Closable" args={{ closable: true, label: 'REMOVABLE' }} />
+
+<Story
+	name="Closable Wrapped Label"
+	args={{
+		closable: true,
+		label: 'LONG TAG LABEL THAT WRAPS ON NARROW VIEWPORTS'
+	}}
+/>
+
+<Story name="Closable Interaction" asChild play={playClosableClick}>
+	<TagClosableHost />
+</Story>
 
 <Story name="On Dark / Light Backgrounds" asChild>
 	<div style="display: flex; flex-direction: column; gap: 1.5rem;">

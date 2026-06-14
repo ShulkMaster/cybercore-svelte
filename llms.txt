@@ -96,6 +96,9 @@ Decorative inline badge on `.cyber-badge`. Filled by default; hover glow only (n
 - `outline`: boolean — ghost style (replaces legacy variant="outline")
 - `filled`: boolean — solid fill (default: true; ignored when outline)
 - `disabled`: boolean — dashed border, desaturated via color-mix
+- `color`: string — custom CSS accent (overrides variant color)
+- `closable`: boolean — shows remove button at end of label
+- `onClose`: (event: MouseEvent) => void — close button handler
 
 ```svelte
 <script>
@@ -105,9 +108,46 @@ Decorative inline badge on `.cyber-badge`. Filled by default; hover glow only (n
 <Tag variant="success">READY</Tag>
 <Tag outline>IMG</Tag>
 <Tag disabled>LOCKED</Tag>
+<Tag color="#7b61ff">CUSTOM</Tag>
+<Tag closable onClose={() => remove(id)}>REMOVABLE</Tag>
 ```
 
 Import path: `cyber-svelte/tag` or root `cyber-svelte` barrel.
+
+## Overlays API
+
+### Modal
+Ant Design–inspired dialog on native `<dialog>`. Import: `cyber-svelte/overlays` or root barrel.
+
+- `open`: boolean — use `bind:open` for local state
+- `title`: string
+- `size`: 'sm' | 'default' | 'lg' | 'xl' | 'fullscreen'
+- `width`: string | number — custom max width (overrides size)
+- `footer`: Snippet | null — default OK/Cancel when undefined; hidden when null
+- `okText` / `cancelText`: string
+- `onOk` / `onCancel`: callbacks
+- `confirmLoading`: boolean
+- `closable`: boolean (default true)
+- `maskClosable`: boolean (default true)
+- `destroyOnClose`: boolean
+- `centered`: boolean (default true)
+- `afterClose`: () => void
+
+Body uses overflow-visible shell + inner scroll region so dropdowns/autocompletes are not clipped.
+
+```svelte
+<script>
+  import { Modal } from 'cyber-svelte/overlays';
+
+  let open = $state(false);
+</script>
+
+<Modal bind:open title="ACCESS NODE" onOk={async () => save()}>
+  Configure uplink parameters.
+</Modal>
+```
+
+API inspiration guide: [docs/ANT_DESIGN_API.md](./docs/ANT_DESIGN_API.md).
 
 ## Styling & Theming
 

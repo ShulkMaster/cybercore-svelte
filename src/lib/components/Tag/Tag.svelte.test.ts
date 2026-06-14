@@ -1,5 +1,7 @@
 import { createRawSnippet } from 'svelte';
 import { render } from 'vitest-browser-svelte';
+import { userEvent } from 'vitest/browser';
+import { vi } from 'vitest';
 
 import Tag from './Tag.svelte';
 
@@ -115,5 +117,42 @@ describe('Tag', () => {
 
 		expect(el.getAttribute('data-disabled')).toBe('true');
 		expect(el.getAttribute('aria-disabled')).toBe('true');
+	});
+
+	it('applies custom color via CSS variable', async () => {
+		const screen = await render(Tag, {
+			color: '#7b61ff',
+			children: createTextSnippet('CUSTOM')
+		});
+		const el = badgeRoot(screen, 'CUSTOM');
+
+		expect(el.getAttribute('data-custom-color')).toBe('');
+		expect(el.style.getPropertyValue('--tag-accent').trim()).toBe('#7b61ff');
+	});
+
+	it('calls onClose when closable button is clicked', async () => {
+		const onClose = vi.fn();
+		const screen = await render(Tag, {
+			closable: true,
+			onClose,
+			children: createTextSnippet('CLOSE ME')
+		});
+
+		await userEvent.click(screen.getByRole('button', { name: 'Remove tag' }));
+		expect(onClose).toHaveBeenCalledTimes(1);
+	});
+
+	it('vertically centers close button when label wraps', async () => {
+		const screen = await render(Tag, {
+			closable: true,
+			class: 'wrap-test-tag',
+			children: createTextSnippet('LONG LABEL FOR WRAP TEST')
+		});
+
+		const content = screen
+			.getByText('LONG LABEL FOR WRAP TEST')
+			.element()
+			.closest('.cyber-badge__content') as HTMLElement;
+		expect(getComputedStyle(content).alignItems).toBe('center');
 	});
 });

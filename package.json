@@ -1,6 +1,6 @@
 {
 	"name": "cyber-svelte",
-	"version": "0.0.4",
+	"version": "0.1.0",
 	"packageManager": "pnpm@10.33.4",
 	"description": "Svelte 5 cyberpunk UI component library built on cybercore-css",
 	"keywords": [
@@ -76,6 +76,10 @@
 		"./tag": {
 			"types": "./dist/components/Tag/index.d.ts",
 			"svelte": "./dist/components/Tag/index.js"
+		},
+		"./overlays": {
+			"types": "./dist/components/overlays/index.d.ts",
+			"svelte": "./dist/components/overlays/index.js"
 		}
 	},
 	"peerDependencies": {
@@ -102,6 +106,7 @@
 		"eslint-plugin-storybook": "^10.4.1",
 		"eslint-plugin-svelte": "^3.17.0",
 		"globals": "^17.4.0",
+		"npm": "^11.17.0",
 		"playwright": "^1.59.1",
 		"prettier": "^3.8.1",
 		"prettier-plugin-svelte": "^3.5.1",

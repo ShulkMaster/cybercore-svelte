@@ -2,6 +2,11 @@ import { render } from 'vitest-browser-svelte';
 
 import SegmentedGauge from './SegmentedGauge.svelte';
 
+function gaugeFillPercent(screen: Awaited<ReturnType<typeof render>>): string {
+	const gauge = screen.container.querySelector('.stellar-gauge') as HTMLDivElement;
+	return gauge.style.getPropertyValue('--fill').trim();
+}
+
 describe('SegmentedGauge', () => {
 	it('renders with defaults and the stellar-gauge grid structure', async () => {
 		const screen = await render(SegmentedGauge, { value: 0 });
@@ -103,22 +108,19 @@ describe('SegmentedGauge', () => {
 		});
 
 		await expect.element(screen.getByText('0/100')).toBeVisible();
-		const fill1 = screen.container.querySelector('.stellar-gauge__fill') as HTMLDivElement;
-		expect(fill1.style.width).toBe('0%');
+		expect(gaugeFillPercent(screen)).toBe('0%');
 
 		await screen.rerender({ value: 75, showValue: true });
 
 		await expect.element(screen.getByText('75/100')).toBeVisible();
-		const fill2 = screen.container.querySelector('.stellar-gauge__fill') as HTMLDivElement;
 		// 75/100 with 40 columns → 30 filled columns → 75%
-		expect(fill2.style.width).toBe('75%');
+		expect(gaugeFillPercent(screen)).toBe('75%');
 	});
 
 	it('handles edge cases: value 0, value exceeds max, custom grid sizes', async () => {
 		// value 0
 		let screen = await render(SegmentedGauge, { value: 0, columns: 20, rows: 3 });
-		let fill = screen.container.querySelector('.stellar-gauge__fill') as HTMLDivElement;
-		expect(fill.style.width).toBe('0%');
+		expect(gaugeFillPercent(screen)).toBe('0%');
 
 		// value > max is clamped to 100%
 		screen = await render(SegmentedGauge, {
@@ -126,8 +128,7 @@ describe('SegmentedGauge', () => {
 			max: 50,
 			columns: 10
 		});
-		fill = screen.container.querySelector('.stellar-gauge__fill') as HTMLDivElement;
-		expect(fill.style.width).toBe('100%');
+		expect(gaugeFillPercent(screen)).toBe('100%');
 
 		// 1x1 minimal grid still works
 		screen = await render(SegmentedGauge, {
@@ -136,8 +137,7 @@ describe('SegmentedGauge', () => {
 			columns: 1,
 			rows: 1
 		});
-		fill = screen.container.querySelector('.stellar-gauge__fill') as HTMLDivElement;
-		expect(fill.style.width).toBe('100%');
+		expect(gaugeFillPercent(screen)).toBe('100%');
 	});
 
 	it('provides accessible progress semantics via attributes', async () => {

@@ -64,6 +64,22 @@ export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'class' 
 	disabled?: boolean;
 
 	/**
+	 * Custom accent color (CSS color). Overrides variant accent when set.
+	 */
+	color?: string;
+
+	/**
+	 * Shows a close button at the end of the label (Ant Design `closable`).
+	 * @default false
+	 */
+	closable?: boolean;
+
+	/**
+	 * Called when the close button is clicked. Parent typically removes the tag.
+	 */
+	onClose?: (event: MouseEvent) => void;
+
+	/**
 	 * Additional CSS classes merged with internal classes.
 	 */
 	class?: string;
