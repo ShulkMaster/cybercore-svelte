@@ -1,6 +1,10 @@
-<script module>
+<script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import Card from './Card.svelte';
+
+	import type { CardProps } from './Card.js';
+
+	type StoryArgs = Omit<CardProps, 'children'> & { label: string };
 
 	const { Story } = defineMeta({
 		title: 'Cards/Card',
@@ -17,7 +21,7 @@
   All stories automatically receive <CyberTheme> via global decorator.
 -->
 
-{#snippet template(args)}
+{#snippet template(args: StoryArgs)}
 	{@const { label, ...props } = args}
 	<Card {...props}>{label}</Card>
 {/snippet}

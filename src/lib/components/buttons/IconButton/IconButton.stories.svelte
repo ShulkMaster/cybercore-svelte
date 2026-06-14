@@ -1,6 +1,10 @@
-<script module>
+<script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import IconButton from './IconButton.svelte';
+
+	import type { IconButtonProps } from './IconButton.js';
+
+	type StoryArgs = Omit<IconButtonProps, 'children'> & { label: string };
 
 	const { Story } = defineMeta({
 		title: 'Buttons/IconButton',
@@ -16,7 +20,7 @@
   Children are typically a single icon (emoji or <svg>).
 -->
 
-{#snippet template(args)}
+{#snippet template(args: StoryArgs)}
 	{@const { label, ...props } = args}
 	<IconButton {...props}>{label}</IconButton>
 {/snippet}

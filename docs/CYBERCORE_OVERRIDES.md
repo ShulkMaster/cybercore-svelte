@@ -8,11 +8,11 @@ Import cybercore **once** at the app root:
 
 ```svelte
 <script>
-  import { CyberTheme } from 'cyber-svelte';
+	import { CyberTheme } from 'cyber-svelte';
 </script>
 
 <CyberTheme>
-  <App />
+	<App />
 </CyberTheme>
 ```
 
@@ -26,7 +26,7 @@ Shift the global palette without touching component code:
 
 ```svelte
 <CyberTheme vars={{ '--cyber-cyan-500': '#00ff9f', '--cyber-void-500': '#0a0a12' }}>
-  <App />
+	<App />
 </CyberTheme>
 ```
 
@@ -40,15 +40,15 @@ Reference: the **zero** app's `.glass-card` pattern:
 
 ```scss
 .glass-card {
-  background: rgba(255, 255, 255, 0.11);
-  backdrop-filter: blur(17px);
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  position: relative;
-  overflow: hidden;
+	background: rgba(255, 255, 255, 0.11);
+	backdrop-filter: blur(17px);
+	border-radius: 20px;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	box-shadow:
+		0 8px 32px rgba(0, 0, 0, 0.1),
+		inset 0 1px 0 rgba(255, 255, 255, 0.5);
+	position: relative;
+	overflow: hidden;
 }
 ```
 
@@ -57,8 +57,8 @@ Extend cybercore surfaces the same way:
 ```scss
 .cyber-modal__content,
 .cyber-card--holo {
-  @extend .glass-card;
-  background: rgba(20, 20, 25, 0.7);
+	@extend .glass-card;
+	background: rgba(20, 20, 25, 0.7);
 }
 ```
 
@@ -76,14 +76,14 @@ Example — Tag glow-only hover (variant accent, not `currentColor`):
 
 ```scss
 .cyber-badge[data-variant='primary'] {
-  --tag-accent: var(--cyber-cyan-500);
+	--tag-accent: var(--cyber-cyan-500);
 }
 
 .cyber-badge:not([data-disabled='true']):hover {
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--tag-accent) 35%, transparent),
-    0 0 8px 2px color-mix(in srgb, var(--tag-accent) 55%, transparent),
-    0 0 18px 6px color-mix(in srgb, var(--tag-accent) 30%, transparent);
+	box-shadow:
+		0 0 0 1px color-mix(in srgb, var(--tag-accent) 35%, transparent),
+		0 0 8px 2px color-mix(in srgb, var(--tag-accent) 55%, transparent),
+		0 0 18px 6px color-mix(in srgb, var(--tag-accent) 30%, transparent);
 }
 ```
 
@@ -91,18 +91,18 @@ Example — disable button slide-fill (cybercore buttons use `::before` sweep):
 
 ```scss
 .cyber-btn--no-sweep::before {
-  display: none;
+	display: none;
 }
 ```
 
 ## 5. Where to override what
 
-| Need | Where | Example |
-|------|--------|---------|
-| Global neon palette | `CyberTheme vars` | `--cyber-cyan-500` |
-| Default component props | `CyberTheme defaults` | `{ tag: { filled: true } }` |
-| App-wide glass / layout | App `app.scss` | `.glass-card` |
-| One-off instance | Component `class` prop | `<Tag class="my-tag" />` |
+| Need                               | Where                       | Example                      |
+| ---------------------------------- | --------------------------- | ---------------------------- |
+| Global neon palette                | `CyberTheme vars`           | `--cyber-cyan-500`           |
+| Default component props            | `CyberTheme defaults`       | `{ tag: { filled: true } }`  |
+| App-wide glass / layout            | App `app.scss`              | `.glass-card`                |
+| One-off instance                   | Component `class` prop      | `<Tag class="my-tag" />`     |
 | Library behavior (hover, disabled) | cyber-svelte component SCSS | `data-disabled` rules on Tag |
 
 ## 6. CyberTheme defaults context
@@ -111,7 +111,7 @@ Pass default prop values for the whole tree:
 
 ```svelte
 <CyberTheme defaults={{ button: { variant: 'secondary' }, tag: { filled: true } }}>
-  <App />
+	<App />
 </CyberTheme>
 ```
 

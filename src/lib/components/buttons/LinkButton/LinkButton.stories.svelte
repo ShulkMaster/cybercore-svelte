@@ -1,6 +1,10 @@
-<script module>
+<script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import LinkButton from './LinkButton.svelte';
+
+	import type { LinkButtonProps } from './LinkButton.js';
+
+	type StoryArgs = Omit<LinkButtonProps, 'children'> & { label: string };
 
 	const { Story } = defineMeta({
 		title: 'Buttons/LinkButton',
@@ -16,7 +20,7 @@
   Supports the full variant / size / outline / dashed / disabled API.
 -->
 
-{#snippet template(args)}
+{#snippet template(args: StoryArgs)}
 	{@const { label, ...props } = args}
 	<LinkButton {...props}>{label}</LinkButton>
 {/snippet}

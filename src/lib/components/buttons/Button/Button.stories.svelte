@@ -1,6 +1,10 @@
-<script module>
+<script module lang="ts">
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import Button from './Button.svelte';
+
+	import type { ButtonProps } from './Button.js';
+
+	type StoryArgs = Omit<ButtonProps, 'children'> & { label: string };
 
 	const { Story } = defineMeta({
 		title: 'Buttons/Button',
@@ -16,7 +20,7 @@
   Run `pnpm storybook` to preview interactively.
 -->
 
-{#snippet template(args)}
+{#snippet template(args: StoryArgs)}
 	{@const { label, ...props } = args}
 	<Button {...props}>{label}</Button>
 {/snippet}

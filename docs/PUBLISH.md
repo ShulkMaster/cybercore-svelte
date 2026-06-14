@@ -4,12 +4,12 @@ Runbook for publishing the library to the local Verdaccio registry. Use **pnpm o
 
 ## Registry configuration
 
-| Setting | Value |
-|---------|-------|
-| Package name | `cyber-svelte` |
-| Registry | `http://localhost:4873/` (see `publishConfig.registry` in `package.json`) |
-| Build output | `dist/` (produced by `pnpm prepack`) |
-| Pack artifact | `cyber-svelte-<version>.tgz` at repo root |
+| Setting       | Value                                                                     |
+| ------------- | ------------------------------------------------------------------------- |
+| Package name  | `cyber-svelte`                                                            |
+| Registry      | `http://localhost:4873/` (see `publishConfig.registry` in `package.json`) |
+| Build output  | `dist/` (produced by `pnpm prepack`)                                      |
+| Pack artifact | `cyber-svelte-<version>.tgz` at repo root                                 |
 
 ---
 
@@ -61,10 +61,10 @@ Compare the result against `"version"` in [`package.json`](../package.json).
 
 Edit `"version"` in `package.json` manually. Do **not** use `npm version` unless the user explicitly requests it.
 
-| Bump | When to use |
-|------|-------------|
-| **patch** | Bug fixes, style tweaks, docs-only changes, non-breaking internal refactors |
-| **minor** | New components, new props, new export paths — all backward-compatible |
+| Bump      | When to use                                                                                                   |
+| --------- | ------------------------------------------------------------------------------------------------------------- |
+| **patch** | Bug fixes, style tweaks, docs-only changes, non-breaking internal refactors                                   |
+| **minor** | New components, new props, new export paths — all backward-compatible                                         |
 | **major** | Breaking API changes: removed/renamed props, changed export paths, peer dependency bumps that break consumers |
 
 Rules:
