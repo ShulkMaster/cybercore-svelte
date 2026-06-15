@@ -5,7 +5,7 @@ import Button from './Button.svelte';
 import IconButton from '../IconButton/IconButton.svelte';
 import LinkButton from '../LinkButton/LinkButton.svelte';
 
-import type { ButtonProps } from './Button.js';
+import type { ButtonProps } from './Button';
 
 // Use createRawSnippet to provide children (covers "snippets" requirement)
 function createTextSnippet(text: string) {

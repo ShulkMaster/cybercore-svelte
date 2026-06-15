@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { ButtonProps } from './Button.js';
+	import type { ButtonProps } from './Button';
 
 	import {
 		computeButtonClasses,
 		getButtonDefaults,
 		resolveButtonSize,
 		resolveButtonVariant
-	} from '../button-core.js';
+	} from '../button-core';
 
 	const buttonDefaults = getButtonDefaults();
 

@@ -1,6 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLButtonAttributes } from 'svelte/elements';
-import type { ButtonSize, ButtonVariant } from '$lib/types.js';
+import type { ButtonSize, ButtonVariant } from '$lib/types';
 
 /**
  * Props for the `<Button>` component.
@@ -51,4 +51,4 @@ export interface ButtonProps extends Omit<HTMLButtonAttributes, 'class' | 'child
 }
 
 // Re-export shared types for convenience when importing from this module
-export type { ButtonSize, ButtonVariant } from '$lib/types.js';
+export type { ButtonSize, ButtonVariant } from '$lib/types';
