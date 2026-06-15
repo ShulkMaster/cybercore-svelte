@@ -19,6 +19,17 @@ export default defineConfig({
 		expect: {
 			requireAssertions: true
 		},
+		coverage: {
+			provider: 'v8',
+			reporter: ['text', 'lcov'],
+			reportsDirectory: './coverage',
+			include: ['src/lib/**/*.{ts,svelte}'],
+			exclude: [
+				'**/*.{test,spec,svelte.test}.{js,ts,svelte}',
+				'**/*.stories.svelte',
+				'**/node_modules/**'
+			]
+		},
 		projects: [
 			{
 				extends: './vite.config.ts',

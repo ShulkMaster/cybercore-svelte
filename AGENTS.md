@@ -396,9 +396,11 @@ pnpm check              # type + svelte-check (run before commits)
 pnpm lint               # prettier --check + eslint
 pnpm format             # prettier --write
 pnpm test               # Vitest (browser mode)
+pnpm test:coverage      # Vitest with LCOV → coverage/lcov.info (for SonarQube)
 pnpm prepack            # library build + publint (what consumers get)
 pnpm build              # full site + library
 pnpm build-storybook
+pnpm quality            # pre-merge gate: check → lint → build → test:coverage → sonar
 pnpm sonar              # SonarQube scan (local instance, see below)
 ```
 
@@ -409,6 +411,7 @@ pnpm sonar              # SonarQube scan (local instance, see below)
 - **Project key**: `cyber-svelte` (see `sonar-project.properties`, `.sonarlint/connectedMode.json`)
 - **Dashboard**: http://localhost:9000/dashboard?id=cyber-svelte
 - **Run scan**: `pnpm sonar` (local SonarQube on `:9000`, podman scanner; `.env` supplies `SONAR_TOKEN` via `--env-file`)
+- **Pre-merge gate**: `pnpm quality` or the `code-quality` skill in `.cursor/skills/code-quality/` (check → lint → build → coverage → sonar → MCP triage → Bugbot)
 - **Query via MCP**: `search_my_sonarqube_projects`, `get_component_measures`, `get_project_quality_gate_status`, `search_sonar_issues_in_projects` (all use `projectKey: "cyber-svelte"`)
 - Sources analyzed: `src/lib` only (stories, tests, configs excluded)
 

@@ -241,6 +241,7 @@ Full patterns: [AGENTS.md](./AGENTS.md) → "Storybook Stories (Svelte 5 + addon
 - Project key: `cyber-svelte` — http://localhost:9000/dashboard?id=cyber-svelte
 - Config: `sonar-project.properties`, `.sonarlint/connectedMode.json`
 - Scan: `pnpm sonar` (local `:9000`, podman; `.env` has `SONAR_TOKEN`)
+- Pre-merge gate: `pnpm quality` or `.cursor/skills/code-quality/` skill (`pnpm test:coverage` → LCOV for Sonar)
 - Query via SonarQube MCP using `projectKey: "cyber-svelte"`
 
 ## Publishing

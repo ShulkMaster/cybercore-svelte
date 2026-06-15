@@ -1,5 +1,8 @@
 node_modules
 
+# Coverage
+coverage/
+
 # Output
 .output
 .vercel

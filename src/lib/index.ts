@@ -1,6 +1,6 @@
 // Reexport your entry components here
-export * from './components/index.js';
-export { cn } from './utils/cn.js';
+export * from './components/index';
+export { cn } from './utils/cn';
 
 // Theme provider for customization (CSS vars + default props)
 export { default as CyberTheme } from './CyberTheme.svelte';
@@ -10,4 +10,4 @@ export type {
 	ButtonDefaults,
 	ButtonVariant,
 	ButtonSize
-} from './types.js';
+} from './types';
