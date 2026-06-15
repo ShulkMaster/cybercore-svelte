@@ -12,7 +12,13 @@
 </script>
 
 <div class="cyber-field">
-	<select {id} bind:value {disabled} class={['cyber-input', className].filter(Boolean).join(' ')} {...rest}>
+	<select
+		{id}
+		bind:value
+		{disabled}
+		class={['cyber-input', className].filter(Boolean).join(' ')}
+		{...rest}
+	>
 		{#each options as option (option.value)}
 			<option value={option.value}>{option.label}</option>
 		{/each}

@@ -1,4 +1,3 @@
-import { createRawSnippet } from 'svelte';
 import { render } from 'vitest-browser-svelte';
 
 import Input from './Input.svelte';

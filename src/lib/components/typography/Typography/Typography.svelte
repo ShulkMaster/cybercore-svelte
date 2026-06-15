@@ -1,14 +1,7 @@
 <script lang="ts">
 	import type { TypographyProps } from './Typography.js';
 
-	let {
-		level = 4,
-		as,
-		variant,
-		id,
-		class: className = '',
-		children
-	}: TypographyProps = $props();
+	let { level = 4, as, variant, id, class: className = '', children }: TypographyProps = $props();
 
 	const tag = $derived(as ?? `h${level}`);
 </script>

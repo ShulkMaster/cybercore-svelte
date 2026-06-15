@@ -1,6 +1,6 @@
 {
 	"name": "cyber-svelte",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"packageManager": "pnpm@10.33.4",
 	"description": "Svelte 5 cyberpunk UI component library built on cybercore-css",
 	"keywords": [

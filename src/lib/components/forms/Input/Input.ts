@@ -6,8 +6,10 @@ import type { HTMLInputAttributes } from 'svelte/elements';
  * Cyberpunk-styled text input built on `cybercore-css` `.cyber-input`.
  * Supports validation state and passthrough native attributes for combobox ARIA.
  */
-export interface InputProps
-	extends Omit<HTMLInputAttributes, 'class' | 'children' | 'value' | 'aria-invalid'> {
+export interface InputProps extends Omit<
+	HTMLInputAttributes,
+	'class' | 'children' | 'value' | 'aria-invalid'
+> {
 	/**
 	 * Bound input value.
 	 * @default ''

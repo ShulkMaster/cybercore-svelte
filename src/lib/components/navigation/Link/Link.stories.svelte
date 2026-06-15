@@ -21,4 +21,7 @@
 
 <Story name="Internal" args={{ href: '/settings', label: 'Settings' }} />
 
-<Story name="External" args={{ href: 'https://example.com', external: true, label: 'Documentation' }} />
+<Story
+	name="External"
+	args={{ href: 'https://example.com', external: true, label: 'Documentation' }}
+/>

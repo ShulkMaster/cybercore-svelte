@@ -11,8 +11,7 @@ export type SelectOption = {
  *
  * Cyberpunk-styled dropdown with custom chevron indicator.
  */
-export interface SelectProps
-	extends Omit<HTMLSelectAttributes, 'class' | 'children' | 'value'> {
+export interface SelectProps extends Omit<HTMLSelectAttributes, 'class' | 'children' | 'value'> {
 	/**
 	 * Options rendered as `<option>` elements.
 	 * @default []

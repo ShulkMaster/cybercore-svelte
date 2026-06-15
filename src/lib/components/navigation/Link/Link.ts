@@ -7,7 +7,10 @@ import type { HTMLAnchorAttributes } from 'svelte/elements';
  * Cyberpunk-styled anchor. External links open in a new tab.
  * SPA routing is a consumer concern — use `use:action` via rest spread if needed.
  */
-export interface LinkProps extends Omit<HTMLAnchorAttributes, 'class' | 'children' | 'href' | 'target' | 'rel'> {
+export interface LinkProps extends Omit<
+	HTMLAnchorAttributes,
+	'class' | 'children' | 'href' | 'target' | 'rel'
+> {
 	/**
 	 * Link destination.
 	 * @default ''

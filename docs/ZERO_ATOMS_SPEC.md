@@ -84,16 +84,16 @@ Reference for porting and migrating atoms from the **zero** app (`client/src/lib
 
 ## Cross-reference index
 
-| Zero file | cyber-svelte path | Import |
-|-----------|-------------------|--------|
-| `Input.svelte` | `forms/Input/` | `cyber-svelte/forms` |
-| `Label.svelte` | `forms/Label/` | `cyber-svelte/forms` |
-| `Select.svelte` | `forms/Select/` | `cyber-svelte/forms` |
-| `Link.svelte` | `navigation/Link/` | `cyber-svelte/navigation` |
-| `Tabs.svelte` | `navigation/Tabs/` | `cyber-svelte/navigation` |
+| Zero file           | cyber-svelte path        | Import                    |
+| ------------------- | ------------------------ | ------------------------- |
+| `Input.svelte`      | `forms/Input/`           | `cyber-svelte/forms`      |
+| `Label.svelte`      | `forms/Label/`           | `cyber-svelte/forms`      |
+| `Select.svelte`     | `forms/Select/`          | `cyber-svelte/forms`      |
+| `Link.svelte`       | `navigation/Link/`       | `cyber-svelte/navigation` |
+| `Tabs.svelte`       | `navigation/Tabs/`       | `cyber-svelte/navigation` |
 | `Typography.svelte` | `typography/Typography/` | `cyber-svelte/typography` |
-| `Snackbar.svelte` | `feedback/Snackbar/` | `cyber-svelte/feedback` |
-| `Modal.svelte` | *(no port)* | `cyber-svelte/overlays` |
+| `Snackbar.svelte`   | `feedback/Snackbar/`     | `cyber-svelte/feedback`   |
+| `Modal.svelte`      | _(no port)_              | `cyber-svelte/overlays`   |
 
 ---
 
@@ -116,16 +116,16 @@ Reference for porting and migrating atoms from the **zero** app (`client/src/lib
 
 ### Props
 
-| Prop | Type | Default | Bindable | Notes |
-|------|------|---------|----------|-------|
-| `value` | `string` | `''` | yes | Two-way binding |
-| `placeholder` | `string` | `''` | no | |
-| `type` | `string` | `'text'` | no | e.g. `'color'` |
-| `disabled` | `boolean` | `false` | no | |
-| `invalid` | `boolean` | `false` | no | `cyber-input--invalid`, `aria-invalid` |
-| `id` | `string` | `''` | no | Pairs with `Label forId` |
-| `oninput` | handler | — | no | Optional controlled mode |
-| `...rest` | native attrs | — | no | ARIA combobox attrs, `class`, `onkeydown` |
+| Prop          | Type         | Default  | Bindable | Notes                                     |
+| ------------- | ------------ | -------- | -------- | ----------------------------------------- |
+| `value`       | `string`     | `''`     | yes      | Two-way binding                           |
+| `placeholder` | `string`     | `''`     | no       |                                           |
+| `type`        | `string`     | `'text'` | no       | e.g. `'color'`                            |
+| `disabled`    | `boolean`    | `false`  | no       |                                           |
+| `invalid`     | `boolean`    | `false`  | no       | `cyber-input--invalid`, `aria-invalid`    |
+| `id`          | `string`     | `''`     | no       | Pairs with `Label forId`                  |
+| `oninput`     | handler      | —        | no       | Optional controlled mode                  |
+| `...rest`     | native attrs | —        | no       | ARIA combobox attrs, `class`, `onkeydown` |
 
 ### Zero usage sites
 
@@ -155,10 +155,10 @@ Reference for porting and migrating atoms from the **zero** app (`client/src/lib
 
 ### Props
 
-| Prop | Type | Default | Bindable |
-|------|------|---------|----------|
-| `forId` | `string` | `''` | no |
-| `children` | `Snippet` | — | no |
+| Prop       | Type      | Default | Bindable |
+| ---------- | --------- | ------- | -------- |
+| `forId`    | `string`  | `''`    | no       |
+| `children` | `Snippet` | —       | no       |
 
 Maps to `<label for={forId}>`.
 
@@ -184,13 +184,13 @@ Maps to `<label for={forId}>`.
 
 ### Props
 
-| Prop | Type | Default | Bindable |
-|------|------|---------|----------|
-| `options` | `{ value: string; label: string }[]` | `[]` | no |
-| `value` | `string` | `''` | yes |
-| `id` | `string` | `''` | no |
-| `disabled` | `boolean` | `false` | no |
-| `...rest` | native attrs | — | no |
+| Prop       | Type                                 | Default | Bindable |
+| ---------- | ------------------------------------ | ------- | -------- |
+| `options`  | `{ value: string; label: string }[]` | `[]`    | no       |
+| `value`    | `string`                             | `''`    | yes      |
+| `id`       | `string`                             | `''`    | no       |
+| `disabled` | `boolean`                            | `false` | no       |
+| `...rest`  | native attrs                         | —       | no       |
 
 ### Zero usage sites
 
@@ -212,12 +212,12 @@ Maps to `<label for={forId}>`.
 
 ### Props
 
-| Prop | Type | Default | Bindable |
-|------|------|---------|----------|
-| `href` | `string` | `''` | no |
-| `external` | `boolean` | `false` | no |
-| `children` | `Snippet` | — | no |
-| `...rest` | anchor attrs | — | no |
+| Prop       | Type         | Default | Bindable |
+| ---------- | ------------ | ------- | -------- |
+| `href`     | `string`     | `''`    | no       |
+| `external` | `boolean`    | `false` | no       |
+| `children` | `Snippet`    | —       | no       |
+| `...rest`  | anchor attrs | —       | no       |
 
 When `external={true}`: `target="_blank"` + `rel="noopener noreferrer"`.
 
@@ -243,11 +243,11 @@ When `external={true}`: `target="_blank"` + `rel="noopener noreferrer"`.
 
 ### Props
 
-| Prop | Type | Default | Bindable |
-|------|------|---------|----------|
-| `tabs` | `{ id: string; label: string }[]` | required | no |
-| `value` | `string` | `''` | yes |
-| `children` | `Snippet` | — | no |
+| Prop       | Type                              | Default  | Bindable |
+| ---------- | --------------------------------- | -------- | -------- |
+| `tabs`     | `{ id: string; label: string }[]` | required | no       |
+| `value`    | `string`                          | `''`     | yes      |
+| `children` | `Snippet`                         | —        | no       |
 
 Auto-selects `tabs[0].id` when `value` is empty.
 
@@ -274,14 +274,14 @@ Auto-selects `tabs[0].id` when `value` is empty.
 
 ### Props
 
-| Prop | Type | Default | Bindable |
-|------|------|---------|----------|
-| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `4` | no |
-| `as` | `'h1'…'h6' \| 'p' \| 'span'` | `h{level}` | no |
-| `variant` | `'title' \| 'body' \| 'label'` | — | no |
-| `id` | `string` | — | no |
-| `class` | `string` | `''` | no |
-| `children` | `Snippet` | — | no |
+| Prop       | Type                           | Default    | Bindable |
+| ---------- | ------------------------------ | ---------- | -------- |
+| `level`    | `1 \| 2 \| 3 \| 4 \| 5 \| 6`   | `4`        | no       |
+| `as`       | `'h1'…'h6' \| 'p' \| 'span'`   | `h{level}` | no       |
+| `variant`  | `'title' \| 'body' \| 'label'` | —          | no       |
+| `id`       | `string`                       | —          | no       |
+| `class`    | `string`                       | `''`       | no       |
+| `children` | `Snippet`                      | —          | no       |
 
 ### Zero usage
 
@@ -297,17 +297,17 @@ Auto-selects `tabs[0].id` when `value` is empty.
 
 ### Props
 
-| Prop | Type | Default | Bindable |
-|------|------|---------|----------|
-| `store` | `NotificationStore` | `defaultNotificationStore` | no |
+| Prop    | Type                | Default                    | Bindable |
+| ------- | ------------------- | -------------------------- | -------- |
+| `store` | `NotificationStore` | `defaultNotificationStore` | no       |
 
 ### Store API (`createNotificationStore`)
 
-| Method | Signature | Notes |
-|--------|-----------|-------|
-| `push` | `(message: string, variant?: 'error' \| 'info') => void` | Appends toast |
-| `dismiss` | `(id: number) => void` | Removes by id |
-| `items` | `NotificationItem[]` | Reactive list |
+| Method    | Signature                                                | Notes         |
+| --------- | -------------------------------------------------------- | ------------- |
+| `push`    | `(message: string, variant?: 'error' \| 'info') => void` | Appends toast |
+| `dismiss` | `(id: number) => void`                                   | Removes by id |
+| `items`   | `NotificationItem[]`                                     | Reactive list |
 
 ### Zero usage sites
 
@@ -334,14 +334,14 @@ Auto-selects `tabs[0].id` when `value` is empty.
 
 ### Zero props (reference)
 
-| Prop | Type | Default | Notes |
-|------|------|---------|-------|
-| `open` | `boolean` | `false` | Gates render |
-| `title` | `string` | required | Via Typography internally |
-| `titleLevel` | `1–6` | `4` | Heading level |
-| `panelWidth` | `string` | `'28rem'` | CSS var |
-| `onCancel` | `() => void` | required | Escape key |
-| `children` | `Snippet` | — | Body only, no footer |
+| Prop         | Type         | Default   | Notes                     |
+| ------------ | ------------ | --------- | ------------------------- |
+| `open`       | `boolean`    | `false`   | Gates render              |
+| `title`      | `string`     | required  | Via Typography internally |
+| `titleLevel` | `1–6`        | `4`       | Heading level             |
+| `panelWidth` | `string`     | `'28rem'` | CSS var                   |
+| `onCancel`   | `() => void` | required  | Escape key                |
+| `children`   | `Snippet`    | —         | Body only, no footer      |
 
 ### Zero usage sites
 
@@ -351,16 +351,16 @@ Auto-selects `tabs[0].id` when `value` is empty.
 
 ### Migration to cyber-svelte Modal
 
-| Zero prop / behavior | cyber-svelte Modal |
-|----------------------|-------------------|
-| `open` | `bind:open` |
-| `title` | `title` (string) |
-| `panelWidth` | `width` (string or number) |
-| `onCancel` | `onCancel` (also sets `open = false`) |
-| No footer / body-only | `footer={null}` |
-| `titleLevel` | Use `Typography` in custom body, or plain `title` string |
-| Escape dismiss | Built-in via native `<dialog>` |
-| Div overlay | Native `<dialog>` + top layer |
+| Zero prop / behavior  | cyber-svelte Modal                                       |
+| --------------------- | -------------------------------------------------------- |
+| `open`                | `bind:open`                                              |
+| `title`               | `title` (string)                                         |
+| `panelWidth`          | `width` (string or number)                               |
+| `onCancel`            | `onCancel` (also sets `open = false`)                    |
+| No footer / body-only | `footer={null}`                                          |
+| `titleLevel`          | Use `Typography` in custom body, or plain `title` string |
+| Escape dismiss        | Built-in via native `<dialog>`                           |
+| Div overlay           | Native `<dialog>` + top layer                            |
 
 ### Agent notes
 
