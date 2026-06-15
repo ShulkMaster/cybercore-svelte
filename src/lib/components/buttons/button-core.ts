@@ -1,8 +1,8 @@
-import type { ButtonDefaults, ButtonSize, ButtonVariant, CyberDefaults } from '$lib/types.js';
+import type { ButtonDefaults, ButtonSize, ButtonVariant, CyberDefaults } from '$lib/types';
 
 import { getContext } from 'svelte';
 
-import { cn } from '$lib/utils/cn.js';
+import { cn } from '$lib/utils/cn';
 
 /**
  * Internal-only shared logic for the Button family (Button, IconButton, LinkButton).

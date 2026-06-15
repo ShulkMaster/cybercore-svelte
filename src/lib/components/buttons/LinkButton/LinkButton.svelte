@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { LinkButtonProps } from './LinkButton.js';
+	import type { LinkButtonProps } from './LinkButton';
 
 	import {
 		computeButtonClasses,
 		getButtonDefaults,
 		resolveButtonSize,
 		resolveButtonVariant
-	} from '../button-core.js';
+	} from '../button-core';
 
 	const buttonDefaults = getButtonDefaults();
 

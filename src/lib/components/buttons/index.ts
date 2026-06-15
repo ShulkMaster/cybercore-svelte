@@ -6,9 +6,9 @@ export { default as Button } from './Button/Button.svelte';
 export { default as IconButton } from './IconButton/IconButton.svelte';
 export { default as LinkButton } from './LinkButton/LinkButton.svelte';
 
-export type { ButtonProps } from './Button/Button.js';
-export type { IconButtonProps } from './IconButton/IconButton.js';
-export type { LinkButtonProps } from './LinkButton/LinkButton.js';
+export type { ButtonProps } from './Button/Button';
+export type { IconButtonProps } from './IconButton/IconButton';
+export type { LinkButtonProps } from './LinkButton/LinkButton';
 
 // Also re-export shared button types for convenience
-export type { ButtonVariant, ButtonSize } from '$lib/types.js';
+export type { ButtonVariant, ButtonSize } from '$lib/types';

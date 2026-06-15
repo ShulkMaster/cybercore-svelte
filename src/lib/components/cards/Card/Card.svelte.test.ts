@@ -3,7 +3,7 @@ import { render } from 'vitest-browser-svelte';
 
 import Card from './Card.svelte';
 
-import type { CardProps } from './Card.js';
+import type { CardProps } from './Card';
 
 // Use createRawSnippet to provide children (covers "snippets" requirement)
 function createTextSnippet(text: string) {

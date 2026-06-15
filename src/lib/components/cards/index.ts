@@ -4,4 +4,4 @@
 
 export { default as Card } from './Card/Card.svelte';
 
-export type { CardProps, CardVariant, CardPadding } from './Card/Card.js';
+export type { CardProps, CardVariant, CardPadding } from './Card/Card';

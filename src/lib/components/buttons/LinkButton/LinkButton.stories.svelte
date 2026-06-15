@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import LinkButton from './LinkButton.svelte';
 
-	import type { LinkButtonProps } from './LinkButton.js';
+	import type { LinkButtonProps } from './LinkButton';
 
 	type StoryArgs = Omit<LinkButtonProps, 'children'> & { label: string };
 

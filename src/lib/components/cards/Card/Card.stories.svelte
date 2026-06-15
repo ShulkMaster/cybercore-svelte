@@ -2,7 +2,7 @@
 	import { defineMeta } from '@storybook/addon-svelte-csf';
 	import Card from './Card.svelte';
 
-	import type { CardProps } from './Card.js';
+	import type { CardProps } from './Card';
 
 	type StoryArgs = Omit<CardProps, 'children'> & { label: string };
 
