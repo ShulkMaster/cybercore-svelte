@@ -10,9 +10,10 @@
 
 `cyber-svelte` is a **publishable Svelte 5 component library** that delivers cyberpunk / neon-noir UI primitives. The visual foundation is the pure-CSS `cybercore-css` design system (glitch, neon glows, asymmetric cut corners, data-stream effects, dark-first tokens).
 
-Current scope: button family (`Button`, `IconButton`, `LinkButton`), `Tag`, `Card`, `SegmentedGauge`, `Modal` (overlays), plus supporting infrastructure (Storybook, tests, library packaging).
+Current scope: button family (`Button`, `IconButton`, `LinkButton`), `Tag`, `Card`, `SegmentedGauge`, `Modal` (overlays), form primitives (`Input`, `Label`, `Select`), navigation (`Link`, `Tabs`), `Typography`, `Snackbar` + notification store (feedback), plus supporting infrastructure (Storybook, tests, library packaging).
 
 Human docs: [README.md](./README.md)  
+Zero atoms port spec: [docs/ZERO_ATOMS_SPEC.md](./docs/ZERO_ATOMS_SPEC.md) (usage from zero app, agent notes, progress checklist)  
 Consumer override guide: [docs/CYBERCORE_OVERRIDES.md](./docs/CYBERCORE_OVERRIDES.md) (glassmorphism, tokens, when to override where)  
 Ant Design API inspiration (prop naming, not visuals): [docs/ANT_DESIGN_API.md](./docs/ANT_DESIGN_API.md)  
 Other LLM docs: [llms.txt](./llms.txt) (excellent for Context7)
@@ -22,7 +23,7 @@ Other LLM docs: [llms.txt](./llms.txt) (excellent for Context7)
 ## Tech Stack (Canonical — Do Not Deviate)
 
 - **Svelte 5** (runes mode **enforced** — see `svelte.config.js:7`)
-- **TypeScript** (strict, `NodeNext` modules, full typing on everything)
+- **TypeScript** (strict, bundler module resolution, extensionless internal imports, full typing on everything)
 - **pnpm 10.33.4** (hard `packageManager` field + global rule in `~/.grok/memory/MEMORY.md`)
 - **cybercore-css ^0.3.0** (runtime dependency — the source of all `.cyber-btn*` classes and design tokens)
 - **SCSS only** for component-level styles (`<style lang="scss">`)
@@ -84,7 +85,7 @@ import type { HTMLButtonAttributes } from 'svelte/elements';
 import type { ButtonProps, CyberDefaults } from './Button';
 
 import { getContext } from 'svelte';
-import { cn } from '$lib/utils/cn.js';
+import { cn } from '$lib/utils/cn';
 
 // Side-effect imports last (if any)
 import './some-styles.scss';
@@ -367,7 +368,7 @@ Re-exported from the library root for consumers.
    - `Button/Button.stories.svelte` (colocated Storybook CSF story)
 2. Export the component from `buttons/index.ts` (the module barrel).
 3. Export the Props type from the component's `Button.ts`, then re-export it from the module barrel `buttons/index.ts`.
-4. Re-export the whole module from the library root `src/lib/components/index.ts` (usually via `export * from './buttons/index.js'`).
+4. Re-export the whole module from the library root `src/lib/components/index.ts` (usually via `export * from './buttons/index'`).
 5. Inside the colocated `.stories.svelte`, import the component directly from the sibling `.svelte` file (e.g. `import Button from './Button.svelte'`) and use `defineMeta` from `@storybook/addon-svelte-csf`. Follow the correct story pattern from **Storybook Stories (Svelte 5)** above (plain args vs `render` template + `label` vs `asChild`).
 6. Update Storybook docs / README if the surface area changes.
 

@@ -149,6 +149,64 @@ Body uses overflow-visible shell + inner scroll region so dropdowns/autocomplete
 
 API inspiration guide: [docs/ANT_DESIGN_API.md](./docs/ANT_DESIGN_API.md).
 
+Zero atoms port reference: [docs/ZERO_ATOMS_SPEC.md](./docs/ZERO_ATOMS_SPEC.md).
+
+## Forms API (`cyber-svelte/forms`)
+
+### Input
+`bind:value`, `invalid`, `placeholder`, `type`, `disabled`, `id`, passthrough `...rest` for combobox ARIA.
+
+```svelte
+<script>
+  import { Input, Label } from 'cyber-svelte/forms';
+</script>
+
+<Label forId="name">Name</Label>
+<Input id="name" bind:value={name} placeholder="Enter name" />
+```
+
+### Label
+`forId` maps to HTML `for`. Uppercase cyber label styling.
+
+### Select
+`options: { value, label }[]`, `bind:value`, chevron wrapper.
+
+```svelte
+<script>
+  import { Select } from 'cyber-svelte/forms';
+</script>
+
+<Select bind:value={level} options={[{ value: 'low', label: 'Low' }]} />
+```
+
+## Navigation API (`cyber-svelte/navigation`)
+
+### Link
+`href`, `external` (opens new tab). No SPA router — consumer adds `use:action` if needed.
+
+### Tabs
+`tabs: { id, label }[]`, `bind:value`, `children` snippet. Parent switches panels with `{#if}`.
+
+## Typography API (`cyber-svelte/typography`)
+
+`level` (1–6), `as`, `variant` (`title` | `body` | `label`), `id`, `class`.
+
+## Feedback API (`cyber-svelte/feedback`)
+
+### Snackbar + NotificationStore
+Mount `<Snackbar store={...} />`. Use `createNotificationStore()` or `defaultNotificationStore`.
+
+```svelte
+<script>
+  import { Snackbar, createNotificationStore } from 'cyber-svelte/feedback';
+  const store = createNotificationStore();
+</script>
+
+<Snackbar {store} />
+```
+
+`store.push(message, 'error' | 'info')`, `store.dismiss(id)`.
+
 ## Styling & Theming
 
 - Built directly on cybercore-css CSS custom properties and component classes (`.cyber-btn` family).
