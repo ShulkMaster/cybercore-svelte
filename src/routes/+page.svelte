@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, IconButton, LinkButton } from '$lib/components/buttons/index.js';
+	import { Button, IconButton, LinkButton } from '$lib/components/buttons/index';
 </script>
 
 <main

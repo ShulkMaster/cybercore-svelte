@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'svelte/elements';
 
 import { getContext } from 'svelte';
 
-import { cn } from '$lib/utils/cn.js';
+import { cn } from '$lib/utils/cn';
 
 /** Supported visual variants for the Tag component (aligned with Button family). */
 export type TagVariant = 'primary' | 'danger' | 'success' | 'warning' | 'secondary';

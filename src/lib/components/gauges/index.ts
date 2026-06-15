@@ -4,4 +4,4 @@
 
 export { default as SegmentedGauge } from './SegmentedGauge/SegmentedGauge.svelte';
 
-export type { SegmentedGaugeProps } from './SegmentedGauge/SegmentedGauge.js';
+export type { SegmentedGaugeProps } from './SegmentedGauge/SegmentedGauge';

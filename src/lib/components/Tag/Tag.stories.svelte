@@ -4,7 +4,7 @@
 	import Tag from './Tag.svelte';
 	import TagClosableHost from './TagClosableHost.svelte';
 
-	import type { TagProps } from './Tag.js';
+	import type { TagProps } from './Tag';
 
 	type StoryArgs = Omit<TagProps, 'children'> & { label: string };
 

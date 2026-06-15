@@ -1,6 +1,6 @@
 export { default as Tag } from './Tag.svelte';
 
-export type { TagDefaults, TagMode, TagProps, TagSize, TagVariant } from './Tag.js';
+export type { TagDefaults, TagMode, TagProps, TagSize, TagVariant } from './Tag';
 
 export {
 	computeTagClasses,
@@ -10,4 +10,4 @@ export {
 	resolveTagVariant,
 	sizeClassMap,
 	variantClassMap
-} from './Tag.js';
+} from './Tag';

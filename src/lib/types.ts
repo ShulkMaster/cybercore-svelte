@@ -1,4 +1,4 @@
-import type { TagDefaults } from './components/Tag/Tag.js';
+import type { TagDefaults } from './components/Tag/Tag';
 
 /**
  * Shared type definitions for the cyber-svelte design system.

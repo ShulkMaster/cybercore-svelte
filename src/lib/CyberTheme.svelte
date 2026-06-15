@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { CyberThemeProps } from './types.js';
+	import type { CyberThemeProps } from './types';
 	import { setContext, onMount } from 'svelte';
 	import 'cybercore-css/dist/cybercore.css';
 

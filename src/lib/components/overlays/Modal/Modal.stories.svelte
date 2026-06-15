@@ -4,7 +4,7 @@
 	import Modal from './Modal.svelte';
 	import ModalInteractiveHost from './ModalInteractiveHost.svelte';
 
-	import type { ModalProps } from './Modal.js';
+	import type { ModalProps } from './Modal';
 
 	type StoryArgs = Omit<ModalProps, 'children'> & { body: string };
 

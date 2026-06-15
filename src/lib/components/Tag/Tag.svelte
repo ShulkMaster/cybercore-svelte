@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { TagProps } from './Tag.js';
+	import type { TagProps } from './Tag';
 
 	import {
 		computeTagClasses,
@@ -7,7 +7,7 @@
 		resolveTagMode,
 		resolveTagSize,
 		resolveTagVariant
-	} from './Tag.js';
+	} from './Tag';
 
 	const tagDefaults = getTagDefaults();
 

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { ModalProps } from './Modal.js';
+	import type { ModalProps } from './Modal';
 
-	import { computeModalClasses, formatModalWidth, resolveModalSize } from './Modal.js';
+	import { computeModalClasses, formatModalWidth, resolveModalSize } from './Modal';
 
 	import Button from '../../buttons/Button/Button.svelte';
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import './layout.css';
-	import { CyberTheme } from '$lib/index.js';
+	import { CyberTheme } from '$lib/index';
 
 	const { children } = $props();
 </script>

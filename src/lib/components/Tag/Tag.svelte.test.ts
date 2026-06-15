@@ -5,7 +5,7 @@ import { vi } from 'vitest';
 
 import Tag from './Tag.svelte';
 
-import type { TagProps } from './Tag.js';
+import type { TagProps } from './Tag';
 
 function createTextSnippet(text: string) {
 	return createRawSnippet(() => ({
