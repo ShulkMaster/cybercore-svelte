@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { SegmentedGaugeProps } from './SegmentedGauge';
 
-	import { cn } from '$lib/utils/cn';
+	import { cn } from '$utils/cn';
 
 	let {
 		value,
