@@ -1,6 +1,6 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAnchorAttributes } from 'svelte/elements';
-import type { ButtonSize, ButtonVariant } from '$lib/types';
+import type { ButtonSize, ButtonVariant } from '$types';
 
 /**
  * Props for the `<LinkButton>` component.
@@ -54,4 +54,4 @@ export interface LinkButtonProps extends Omit<HTMLAnchorAttributes, 'class' | 'c
 	children?: Snippet;
 }
 
-export type { ButtonSize, ButtonVariant } from '$lib/types';
+export type { ButtonSize, ButtonVariant } from '$types';

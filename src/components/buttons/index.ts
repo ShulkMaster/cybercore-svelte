@@ -11,4 +11,4 @@ export type { IconButtonProps } from './IconButton/IconButton';
 export type { LinkButtonProps } from './LinkButton/LinkButton';
 
 // Also re-export shared button types for convenience
-export type { ButtonVariant, ButtonSize } from '$lib/types';
+export type { ButtonVariant, ButtonSize } from '$types';
