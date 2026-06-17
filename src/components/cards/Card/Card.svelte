@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { CardProps } from './Card';
 
-	import { cn } from '$lib/utils/cn';
+	import { cn } from '$utils/cn';
 
 	let {
 		variant = 'default',
