@@ -81,12 +81,12 @@ Tool: `search_files_by_coverage` — filter results against `git diff master...H
 | `podman: command not found`     | Container runtime missing                  | Install podman or run scanner another way                                                |
 | No `coverage/lcov.info`         | Tests failed or coverage not enabled       | Fix tests; run `pnpm test:coverage`                                                      |
 | Empty / stale coverage in Sonar | LCOV path wrong or scan before coverage    | Ensure `sonar.javascript.lcov.reportPaths=coverage/lcov.info`; run coverage before sonar |
-| Quality gate ERROR on coverage  | Threshold not met                          | Add tests for uncovered `src/lib` files on the branch                                    |
+| Quality gate ERROR on coverage  | Threshold not met                          | Add tests for uncovered `src/components` files on the branch                             |
 | Browser tests flaky             | Playwright timing                          | Re-run `pnpm test:coverage`; investigate single failing test                             |
 
 ## Coverage scope
 
-Vitest coverage includes `src/lib/**/*.{ts,svelte}` and excludes tests, stories, and `node_modules`. Sonar sources are `src/lib` only (see `sonar-project.properties`).
+Vitest coverage includes `src/components/**`, `src/utils/**`, and root library files. Sonar sources are listed in `sonar-project.properties`.
 
 ## When to use `pnpm quality` vs phases
 

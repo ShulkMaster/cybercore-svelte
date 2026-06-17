@@ -61,7 +61,7 @@ Use **SonarQube MCP** (`user-sonarqube`). Read tool schemas before calling.
 1. `get_project_quality_gate_status` — `projectKey: "cyber-svelte"`
 2. `search_sonar_issues_in_projects` — `projects: ["cyber-svelte"]`, `issueStatuses: ["OPEN", "CONFIRMED"]`, `severities: ["BLOCKER", "HIGH", "MEDIUM"]` (add `LOW` if gate still failing)
 3. `get_component_measures` — `metricKeys: ["coverage", "violations", "bugs", "code_smells", "security_hotspots"]`
-4. Optionally `search_files_by_coverage` for uncovered `src/lib` files touched on the branch.
+4. Optionally `search_files_by_coverage` for uncovered library files touched on the branch.
 
 **Triage rules:**
 

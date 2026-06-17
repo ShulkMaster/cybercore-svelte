@@ -365,4 +365,4 @@ Auto-selects `tabs[0].id` when `value` is empty.
 ### Agent notes
 
 - Zero migration is a **separate zero-repo task**.
-- Do not modify `src/lib/components/overlays/Modal/` during atom port.
+- Do not modify `src/components/overlays/Modal/` during atom port.

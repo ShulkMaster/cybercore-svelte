@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/sveltekit';
-import CyberTheme from '../src/lib/CyberTheme.svelte';
+import CyberTheme from '../src/CyberTheme.svelte';
 import 'cybercore-css/dist/cybercore.css';
 
 const preview: Preview = {
