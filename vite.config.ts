@@ -23,7 +23,7 @@ export default defineConfig({
 			provider: 'v8',
 			reporter: ['text', 'lcov'],
 			reportsDirectory: './coverage',
-			include: ['src/lib/**/*.{ts,svelte}'],
+			include: ['src/components/**/*.{ts,svelte}', 'src/utils/**/*.ts', 'src/*.{ts,svelte}'],
 			exclude: [
 				'**/*.{test,spec,svelte.test}.{js,ts,svelte}',
 				'**/*.stories.svelte',
@@ -47,7 +47,7 @@ export default defineConfig({
 						]
 					},
 					include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
-					exclude: ['src/lib/server/**']
+					exclude: ['src/routes/**']
 				}
 			},
 			{

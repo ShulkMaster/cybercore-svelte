@@ -1,6 +1,6 @@
 {
 	"name": "cyber-svelte",
-	"version": "0.2.3",
+	"version": "0.2.4",
 	"packageManager": "pnpm@10.33.4",
 	"description": "Svelte 5 cyberpunk UI component library built on cybercore-css",
 	"keywords": [
@@ -30,7 +30,7 @@
 		"build": "vite build && pnpm prepack",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
-		"prepack": "svelte-kit sync && svelte-package && publint",
+		"prepack": "svelte-kit sync && svelte-package && rm -rf dist/routes && rm -f dist/app.html dist/app.d.ts && publint",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test:unit": "vitest",
@@ -120,6 +120,12 @@
 			"import": "./dist/components/feedback/index.js",
 			"svelte": "./dist/components/feedback/index.js",
 			"default": "./dist/components/feedback/index.js"
+		},
+		"./utils": {
+			"types": "./dist/utils/cn.d.ts",
+			"import": "./dist/utils/cn.js",
+			"svelte": "./dist/utils/cn.js",
+			"default": "./dist/utils/cn.js"
 		}
 	},
 	"peerDependencies": {

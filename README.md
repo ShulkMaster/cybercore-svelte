@@ -52,12 +52,12 @@ pnpm test:unit     # vitest only
 pnpm prepack   # or `pnpm build`
 ```
 
-This produces the distributable package in `dist/` (entry: `src/lib/index.ts`).
+This produces the distributable package in `dist/` (entry: `src/index.ts`).
 
 ## Project Structure
 
 ```
-src/lib/
+src/
 ├── components/
 │   └── buttons/                  # Button family (internal shared logic in button-core.ts — never public)
 │       ├── Button/
@@ -71,17 +71,19 @@ src/lib/
 │       └── button-core.ts            # Private: defaults merging, variantClassMap, computeButtonClasses etc.
 ├── utils/
 │   └── cn.ts              # Simple class merging helper (clsx)
+├── CyberTheme.svelte
+├── types.ts
 └── index.ts               # Public exports
 
+# Path aliases: $components/*, $utils/*, $types
 # Component folders contain colocated: *.svelte + *.ts + *.svelte.test.ts (or .test.svelte) + *.stories.svelte
-# (central src/stories/ only holds shared docs like Configure.mdx + assets)
 ```
 
 ### Adding a New Component
 
-1. Create `src/lib/components/buttons/MyNewButton.svelte` (or appropriate group folder)
+1. Create `src/components/buttons/MyNewButton.svelte` (or appropriate group folder)
 2. Export it from the group `index.ts`
-3. Re-export from `src/lib/components/index.ts`
+3. Re-export from `src/components/index.ts`
 4. Add a colocated `.stories.svelte` inside the component folder (e.g. `MyButton/MyButton.stories.svelte`)
 5. (When adding tests) Add colocated `MyButton.svelte.test.ts` using vitest-browser-svelte + globals
 6. Document usage and variants in Storybook
