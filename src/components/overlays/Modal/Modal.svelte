@@ -3,7 +3,7 @@
 
 	import { computeModalClasses, formatModalWidth, resolveModalSize } from './Modal';
 
-	import Button from '../../buttons/Button/Button.svelte';
+	import Button from '$components/buttons/Button/Button.svelte';
 
 	let {
 		open = $bindable(false),

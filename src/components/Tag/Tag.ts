@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'svelte/elements';
 
 import { getContext } from 'svelte';
 
-import { cn } from '$lib/utils/cn';
+import { cn } from '$utils/cn';
 
 /** Supported visual variants for the Tag component (aligned with Button family). */
 export type TagVariant = 'primary' | 'danger' | 'success' | 'warning' | 'secondary';
@@ -31,7 +31,10 @@ export interface TagDefaults {
  * Decorative inline badge built on cybercore-css `.cyber-badge`.
  * Filled by default; hover adds glow only (no background sweep).
  */
-export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'class' | 'children' | 'onclick'> {
+export interface TagProps extends Omit<
+	HTMLAttributes<HTMLSpanElement>,
+	'class' | 'children' | 'onclick'
+> {
 	/**
 	 * Visual style variant (maps to cybercore color modifiers).
 	 * @default 'primary'

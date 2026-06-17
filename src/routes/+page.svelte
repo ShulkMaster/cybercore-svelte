@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, IconButton, LinkButton } from '$lib/components/buttons/index';
+	import { Button, IconButton, LinkButton } from '$components/buttons/index';
 </script>
 
 <main
@@ -43,7 +43,7 @@
 		<p style="margin-top: 0.5rem;">
 			Components live in
 			<code style="background: #27272a; padding: 2px 6px; border-radius: 4px; color: #f4f4f5;"
-				>src/lib/components/buttons/</code
+				>src/components/buttons/</code
 			>.
 		</p>
 	</div>

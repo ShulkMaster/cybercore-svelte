@@ -85,7 +85,7 @@ import type { HTMLButtonAttributes } from 'svelte/elements';
 import type { ButtonProps, CyberDefaults } from './Button';
 
 import { getContext } from 'svelte';
-import { cn } from '$lib/utils/cn';
+import { cn } from '$utils/cn';
 
 // Side-effect imports last (if any)
 import './some-styles.scss';
@@ -105,7 +105,7 @@ Each individual component lives in its own folder. **All related artifacts live 
 - Stories (`.stories.svelte` for Storybook)
 
 ```
-src/lib/components/buttons/
+src/components/buttons/
   Button/
     Button.svelte
     Button.ts               # Pure type definitions + TSDoc (never import types from the .svelte)
@@ -125,7 +125,7 @@ src/lib/components/buttons/
 
 **The `index.ts` is the module/group barrel** (not per leaf component).
 
-- `src/lib/components/buttons/index.ts` = the **Button module** barrel.
+- `src/components/buttons/index.ts` = the **Button module** barrel.
   - It exports **all** button-family components and their types (`Button`, `IconButton`, `LinkButton` + `ButtonProps`, etc.).
 - Future modules will follow the same pattern:
   - `layout/index.ts` exports `Header`, `Grid`, `Drawer`, `Sidebar`, + their Props types, etc.
@@ -147,7 +147,7 @@ import { Header, Grid } from 'cyber-svelte/layout';
 - Eliminates ugly inline type imports from `.svelte` files such as:
   ```ts
   // BAD — do not do this
-  import('$lib/CyberTheme.svelte').CyberDefaults;
+  import('$types').CyberDefaults;
   ```
 - Other components and the main `Button.svelte` itself import types from the sibling `.ts` file:
   ```ts
@@ -202,7 +202,7 @@ export interface CyberDefaults {
 
 1. **The stylesheet is imported exactly once** (critical for tree-shaking).
    - Do **NOT** put `import 'cybercore-css/dist/cybercore.css';` inside individual components.
-   - The single source of truth is `<CyberTheme>` (see `src/lib/CyberTheme.svelte`).
+   - The single source of truth is `<CyberTheme>` (see `src/CyberTheme.svelte`).
    - Consumers should render `<CyberTheme>` once near the root of their app, **or** import the stylesheet manually in their root layout.
 
 2. **Use the framework classes first**:
@@ -229,10 +229,10 @@ export interface CyberDefaults {
 
 **Reference implementation** (copy this pattern for new components):
 
-- `src/lib/components/buttons/Button/` (folder with `Button.svelte` + `Button.ts` + `Button.stories.svelte`)
-- `src/lib/components/buttons/IconButton/`
-- `src/lib/components/buttons/LinkButton/`
-- Module barrel at `src/lib/components/buttons/index.ts` (exports the entire button family)
+- `src/components/buttons/Button/` (folder with `Button.svelte` + `Button.ts` + `Button.stories.svelte`)
+- `src/components/buttons/IconButton/`
+- `src/components/buttons/LinkButton/`
+- Module barrel at `src/components/buttons/index.ts` (exports the entire button family)
 
 **Theme / Defaults customization**: Use the `<CyberTheme>` component. It supports:
 
@@ -342,7 +342,7 @@ Slot content becomes the real snippet; other props stay in `args`.
 ## The `cn` Utility
 
 ```ts
-// src/lib/utils/cn.ts
+// src/utils/cn.ts
 import { clsx, type ClassValue } from 'clsx';
 export function cn(...inputs: ClassValue[]) {
 	return clsx(inputs);
@@ -357,7 +357,7 @@ Re-exported from the library root for consumers.
 
 ## Component Development Guidelines
 
-**Location rule**: All UI primitives live under `src/lib/components/<group>/<ComponentName>/` using the per-component folder structure defined above (current group = `buttons`). Stories, tests, types, and source must all live together in that folder.
+**Location rule**: All UI primitives live under `src/components/<group>/<ComponentName>/` using the per-component folder structure defined above (current group = `buttons`). Stories, tests, types, and source must all live together in that folder.
 
 **Canonical addition steps** (identical to README):
 
@@ -368,7 +368,7 @@ Re-exported from the library root for consumers.
    - `Button/Button.stories.svelte` (colocated Storybook CSF story)
 2. Export the component from `buttons/index.ts` (the module barrel).
 3. Export the Props type from the component's `Button.ts`, then re-export it from the module barrel `buttons/index.ts`.
-4. Re-export the whole module from the library root `src/lib/components/index.ts` (usually via `export * from './buttons/index'`).
+4. Re-export the whole module from the library root `src/components/index.ts` (usually via `export * from './buttons/index'`).
 5. Inside the colocated `.stories.svelte`, import the component directly from the sibling `.svelte` file (e.g. `import Button from './Button.svelte'`) and use `defineMeta` from `@storybook/addon-svelte-csf`. Follow the correct story pattern from **Storybook Stories (Svelte 5)** above (plain args vs `render` template + `label` vs `asChild`).
 6. Update Storybook docs / README if the surface area changes.
 
@@ -413,7 +413,7 @@ pnpm sonar              # SonarQube scan (local instance, see below)
 - **Run scan**: `pnpm sonar` (local SonarQube on `:9000`, podman scanner; `.env` supplies `SONAR_TOKEN` via `--env-file`)
 - **Pre-merge gate**: `pnpm quality` or the `code-quality` skill in `.cursor/skills/code-quality/` (check → lint → build → coverage → sonar → MCP triage → Bugbot)
 - **Query via MCP**: `search_my_sonarqube_projects`, `get_component_measures`, `get_project_quality_gate_status`, `search_sonar_issues_in_projects` (all use `projectKey: "cyber-svelte"`)
-- Sources analyzed: `src/lib` only (stories, tests, configs excluded)
+- Sources analyzed: `src/components`, `src/utils`, `src/index.ts`, `src/types.ts`, `src/CyberTheme.svelte` (stories, tests, configs excluded)
 
 **Known minor inconsistency** (as of plan creation): `package.json` still contains two internal `"npm run"` strings in the `build` and `test` scripts. Prefer fixing them to `pnpm` when you touch the file.
 
