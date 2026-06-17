@@ -433,7 +433,18 @@ Summary for agents:
 
 Never commit `dist/` or `.tgz` artifacts. Use **pnpm publish** only.
 
----
+**`package.json` exports** — every public entry must include `types`, `import`, `svelte`, and `default` (with `default` last for publint). Example:
+
+```json
+"./overlays": {
+  "types": "./dist/components/overlays/index.d.ts",
+  "import": "./dist/components/overlays/index.js",
+  "svelte": "./dist/components/overlays/index.js",
+  "default": "./dist/components/overlays/index.js"
+}
+```
+
+Without `import`, TypeScript consumers cannot resolve subpaths like `cyber-svelte/overlays`.
 
 ## Prettier & Lint Rules (Enforced)
 

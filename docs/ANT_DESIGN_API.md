@@ -31,6 +31,7 @@ We **do not** copy:
 | `afterClose`               | `afterClose?: () => void`                                                              |
 | Tag `color`                | `color?: string` (CSS color / token for custom accent)                                 |
 | Tag `closable` / `onClose` | `closable?: boolean`, `onClose?: (e: MouseEvent) => void`                              |
+| Tag `onClick`              | `onClick?: (e: MouseEvent \| KeyboardEvent) => void` — label click / Enter / Space     |
 
 ## Svelte 5 adaptations
 
@@ -64,6 +65,7 @@ Ant Design [Tag](https://ant.design/components/tag) parity targets:
 
 - `color` for custom accent (CSS `--tag-accent`).
 - `closable` + `onClose` for removable tags; close button stays vertically centered when label wraps (`inline-flex` + `align-items: center`).
+- `onClick` for clickable tags (label area + keyboard Enter/Space); close clicks do not bubble to `onClick`.
 
 ## Adding new components
 

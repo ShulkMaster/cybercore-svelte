@@ -82,6 +82,7 @@
 <dialog
 	bind:this={dialogEl}
 	class={modalClasses}
+	class:cyber-modal--open={open}
 	class:cyber-modal--centered={centered}
 	aria-modal="true"
 	aria-labelledby="cyber-modal-title"

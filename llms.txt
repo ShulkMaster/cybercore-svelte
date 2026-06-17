@@ -99,6 +99,7 @@ Decorative inline badge on `.cyber-badge`. Filled by default; hover glow only (n
 - `color`: string — custom CSS accent (overrides variant color)
 - `closable`: boolean — shows remove button at end of label
 - `onClose`: (event: MouseEvent) => void — close button handler
+- `onClick`: (event: MouseEvent | KeyboardEvent) => void — label click / keyboard activation
 
 ```svelte
 <script>
@@ -110,6 +111,7 @@ Decorative inline badge on `.cyber-badge`. Filled by default; hover glow only (n
 <Tag disabled>LOCKED</Tag>
 <Tag color="#7b61ff">CUSTOM</Tag>
 <Tag closable onClose={() => remove(id)}>REMOVABLE</Tag>
+<Tag onClick={() => select(id)} aria-pressed={active}>TOGGLE</Tag>
 ```
 
 Import path: `cyber-svelte/tag` or root `cyber-svelte` barrel.

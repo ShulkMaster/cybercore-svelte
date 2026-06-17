@@ -31,7 +31,7 @@ export interface TagDefaults {
  * Decorative inline badge built on cybercore-css `.cyber-badge`.
  * Filled by default; hover adds glow only (no background sweep).
  */
-export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'class' | 'children'> {
+export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'class' | 'children' | 'onclick'> {
 	/**
 	 * Visual style variant (maps to cybercore color modifiers).
 	 * @default 'primary'
@@ -78,6 +78,12 @@ export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'class' 
 	 * Called when the close button is clicked. Parent typically removes the tag.
 	 */
 	onClose?: (event: MouseEvent) => void;
+
+	/**
+	 * Called when the tag label area is clicked (Ant Design `onClick`).
+	 * Does not fire for close-button clicks. Keyboard activation (Enter/Space) also invokes this.
+	 */
+	onClick?: (event: MouseEvent | KeyboardEvent) => void;
 
 	/**
 	 * Additional CSS classes merged with internal classes.

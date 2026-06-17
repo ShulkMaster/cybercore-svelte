@@ -142,6 +142,74 @@ describe('Tag', () => {
 		expect(onClose).toHaveBeenCalledTimes(1);
 	});
 
+	it('calls onClick when label is clicked', async () => {
+		const onClick = vi.fn();
+		const screen = await render(Tag, {
+			onClick,
+			children: createTextSnippet('CLICK ME')
+		});
+
+		await userEvent.click(screen.getByText('CLICK ME'));
+		expect(onClick).toHaveBeenCalledTimes(1);
+	});
+
+	it('does not call onClick when disabled', async () => {
+		const onClick = vi.fn();
+		const screen = await render(Tag, {
+			disabled: true,
+			onClick,
+			children: createTextSnippet('OFF')
+		});
+
+		const el = badgeRoot(screen, 'OFF');
+		expect(el.getAttribute('role')).toBeNull();
+		expect(el.getAttribute('data-clickable')).toBeNull();
+		expect(onClick).not.toHaveBeenCalled();
+	});
+
+	it('calls onClick for label and onClose for close without cross-fire', async () => {
+		const onClick = vi.fn();
+		const onClose = vi.fn();
+		const screen = await render(Tag, {
+			closable: true,
+			onClick,
+			onClose,
+			children: createTextSnippet('BOTH')
+		});
+
+		await userEvent.click(screen.getByText('BOTH'));
+		expect(onClick).toHaveBeenCalledTimes(1);
+		expect(onClose).not.toHaveBeenCalled();
+
+		await userEvent.click(screen.getByLabelText('Remove tag'));
+		expect(onClose).toHaveBeenCalledTimes(1);
+		expect(onClick).toHaveBeenCalledTimes(1);
+	});
+
+	it('calls onClick on Enter key when clickable', async () => {
+		const onClick = vi.fn();
+		const screen = await render(Tag, {
+			onClick,
+			children: createTextSnippet('KEY')
+		});
+
+		const el = badgeRoot(screen, 'KEY');
+		el.focus();
+		await userEvent.keyboard('{Enter}');
+		expect(onClick).toHaveBeenCalledTimes(1);
+	});
+
+	it('marks clickable tags with button role', async () => {
+		const screen = await render(Tag, {
+			onClick: () => {},
+			children: createTextSnippet('BTN')
+		});
+
+		const el = badgeRoot(screen, 'BTN');
+		expect(el.getAttribute('role')).toBe('button');
+		expect(el.getAttribute('data-clickable')).toBe('');
+	});
+
 	it('vertically centers close button when label wraps', async () => {
 		const screen = await render(Tag, {
 			closable: true,

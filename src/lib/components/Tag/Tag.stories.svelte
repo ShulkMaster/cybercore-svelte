@@ -3,6 +3,7 @@
 	import { expect, userEvent, within } from 'storybook/test';
 	import Tag from './Tag.svelte';
 	import TagClosableHost from './TagClosableHost.svelte';
+	import TagClickableHost from './TagClickableHost.svelte';
 
 	import type { TagProps } from './Tag';
 
@@ -19,6 +20,13 @@
 		const canvas = within(context.canvasElement);
 		await userEvent.click(canvas.getByRole('button', { name: 'Remove tag' }));
 		await expect(canvas.getByText('Close count: 1')).toBeVisible();
+	}
+
+	async function playClickableToggle(context: { canvasElement: HTMLElement }) {
+		const canvas = within(context.canvasElement);
+		await userEvent.click(canvas.getByText('TOGGLE ME'));
+		await expect(canvas.getByText('Click count: 1')).toBeVisible();
+		await expect(canvas.getByText('Pressed: yes')).toBeVisible();
 	}
 </script>
 
@@ -61,6 +69,10 @@
 
 <Story name="Closable Interaction" asChild play={playClosableClick}>
 	<TagClosableHost />
+</Story>
+
+<Story name="Clickable Toggle" asChild play={playClickableToggle}>
+	<TagClickableHost />
 </Story>
 
 <Story name="On Dark / Light Backgrounds" asChild>

@@ -28,6 +28,28 @@ describe('Modal', () => {
 		await expect.element(screen.getByText('Body content')).toBeVisible();
 	});
 
+	it('applies cyber-modal--open when open is true', async () => {
+		const screen = await render(Modal, {
+			open: true,
+			title: 'OPEN CLASS',
+			children: createTextSnippet('Body')
+		});
+
+		const dialog = getDialog(screen);
+		expect(dialog.classList.contains('cyber-modal--open')).toBe(true);
+	});
+
+	it('removes cyber-modal--open when open is false', async () => {
+		const screen = await render(Modal, {
+			open: false,
+			title: 'CLOSED CLASS',
+			children: createTextSnippet('Body')
+		});
+
+		const dialog = getDialog(screen);
+		expect(dialog.classList.contains('cyber-modal--open')).toBe(false);
+	});
+
 	it('calls onCancel when Cancel is clicked', async () => {
 		const onCancel = vi.fn();
 		const screen = await render(Modal, {

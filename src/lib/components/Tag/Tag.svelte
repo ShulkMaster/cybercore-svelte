@@ -20,6 +20,7 @@
 		color,
 		closable = false,
 		onClose,
+		onClick,
 		class: className = '',
 		children,
 		...rest
@@ -31,6 +32,24 @@
 
 	const tagClasses = $derived(computeTagClasses(variant, size, resolvedMode, className));
 	const customColorStyle = $derived(color ? `--tag-accent: ${color}` : undefined);
+	const isClickable = $derived(onClick != null && !disabled);
+
+	function handleClick(event: MouseEvent): void {
+		if (disabled) {
+			return;
+		}
+		onClick?.(event);
+	}
+
+	function handleKeydown(event: KeyboardEvent): void {
+		if (disabled || onClick == null) {
+			return;
+		}
+		if (event.key === 'Enter' || event.key === ' ') {
+			event.preventDefault();
+			onClick(event);
+		}
+	}
 
 	function handleClose(event: MouseEvent): void {
 		event.stopPropagation();
@@ -38,6 +57,7 @@
 	}
 </script>
 
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <span
 	class={tagClasses}
 	data-variant={resolvedVariant}
@@ -45,8 +65,13 @@
 	data-mode={resolvedMode}
 	data-disabled={disabled || undefined}
 	data-custom-color={color ? '' : undefined}
+	data-clickable={isClickable ? '' : undefined}
 	style={customColorStyle}
 	aria-disabled={disabled || undefined}
+	role={isClickable ? 'button' : undefined}
+	tabindex={isClickable ? 0 : undefined}
+	onclick={isClickable ? handleClick : undefined}
+	onkeydown={isClickable ? handleKeydown : undefined}
 	{...rest}
 >
 	<span class="cyber-badge__content">
@@ -70,6 +95,16 @@
 	.cyber-badge {
 		position: relative;
 		transition: box-shadow var(--transition-fast);
+	}
+
+	.cyber-badge[data-clickable] {
+		cursor: pointer;
+	}
+
+	.cyber-badge[data-clickable][aria-pressed='true'] {
+		box-shadow:
+			0 0 0 1px color-mix(in srgb, var(--tag-accent) 45%, transparent),
+			0 0 10px 3px color-mix(in srgb, var(--tag-accent) 40%, transparent);
 	}
 
 	.cyber-badge__content {

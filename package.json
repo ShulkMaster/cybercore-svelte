@@ -1,6 +1,6 @@
 {
 	"name": "cyber-svelte",
-	"version": "0.2.0",
+	"version": "0.2.3",
 	"packageManager": "pnpm@10.33.4",
 	"description": "Svelte 5 cyberpunk UI component library built on cybercore-css",
 	"keywords": [
@@ -57,47 +57,69 @@
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
-			"svelte": "./dist/index.js"
+			"import": "./dist/index.js",
+			"svelte": "./dist/index.js",
+			"default": "./dist/index.js"
 		},
 		"./CyberTheme": {
 			"types": "./dist/CyberTheme.svelte.d.ts",
-			"svelte": "./dist/CyberTheme.svelte"
+			"import": "./dist/CyberTheme.svelte",
+			"svelte": "./dist/CyberTheme.svelte",
+			"default": "./dist/CyberTheme.svelte"
 		},
 		"./buttons": {
 			"types": "./dist/components/buttons/index.d.ts",
-			"svelte": "./dist/components/buttons/index.js"
+			"import": "./dist/components/buttons/index.js",
+			"svelte": "./dist/components/buttons/index.js",
+			"default": "./dist/components/buttons/index.js"
 		},
 		"./cards": {
 			"types": "./dist/components/cards/index.d.ts",
-			"svelte": "./dist/components/cards/index.js"
+			"import": "./dist/components/cards/index.js",
+			"svelte": "./dist/components/cards/index.js",
+			"default": "./dist/components/cards/index.js"
 		},
 		"./gauges": {
 			"types": "./dist/components/gauges/index.d.ts",
-			"svelte": "./dist/components/gauges/index.js"
+			"import": "./dist/components/gauges/index.js",
+			"svelte": "./dist/components/gauges/index.js",
+			"default": "./dist/components/gauges/index.js"
 		},
 		"./tag": {
 			"types": "./dist/components/Tag/index.d.ts",
-			"svelte": "./dist/components/Tag/index.js"
+			"import": "./dist/components/Tag/index.js",
+			"svelte": "./dist/components/Tag/index.js",
+			"default": "./dist/components/Tag/index.js"
 		},
 		"./overlays": {
 			"types": "./dist/components/overlays/index.d.ts",
-			"svelte": "./dist/components/overlays/index.js"
+			"import": "./dist/components/overlays/index.js",
+			"svelte": "./dist/components/overlays/index.js",
+			"default": "./dist/components/overlays/index.js"
 		},
 		"./forms": {
 			"types": "./dist/components/forms/index.d.ts",
-			"svelte": "./dist/components/forms/index.js"
+			"import": "./dist/components/forms/index.js",
+			"svelte": "./dist/components/forms/index.js",
+			"default": "./dist/components/forms/index.js"
 		},
 		"./navigation": {
 			"types": "./dist/components/navigation/index.d.ts",
-			"svelte": "./dist/components/navigation/index.js"
+			"import": "./dist/components/navigation/index.js",
+			"svelte": "./dist/components/navigation/index.js",
+			"default": "./dist/components/navigation/index.js"
 		},
 		"./typography": {
 			"types": "./dist/components/typography/index.d.ts",
-			"svelte": "./dist/components/typography/index.js"
+			"import": "./dist/components/typography/index.js",
+			"svelte": "./dist/components/typography/index.js",
+			"default": "./dist/components/typography/index.js"
 		},
 		"./feedback": {
 			"types": "./dist/components/feedback/index.d.ts",
-			"svelte": "./dist/components/feedback/index.js"
+			"import": "./dist/components/feedback/index.js",
+			"svelte": "./dist/components/feedback/index.js",
+			"default": "./dist/components/feedback/index.js"
 		}
 	},
 	"peerDependencies": {
